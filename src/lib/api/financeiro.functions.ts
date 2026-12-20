@@ -9,11 +9,19 @@ const tipoSchema = z.enum(["receita", "despesa"]);
 
 export const listLancamentosFn = createServerFn({ method: "POST" })
   .inputValidator((input) =>
-    z.object({
-      escopo: escopoSchema.optional(),
-      from: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-      to: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-    }).parse(input ?? {}),
+    z
+      .object({
+        escopo: escopoSchema.optional(),
+        from: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional(),
+        to: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .optional(),
+      })
+      .parse(input ?? {}),
   )
   .handler(async ({ data }) => {
     await requireAdminSession();
@@ -31,15 +39,17 @@ export const listLancamentosFn = createServerFn({ method: "POST" })
 
 export const addLancamentoFn = createServerFn({ method: "POST" })
   .inputValidator((input) =>
-    z.object({
-      escopo: escopoSchema,
-      tipo: tipoSchema,
-      categoria: z.string().max(80).nullable().optional(),
-      descricao: z.string().min(1).max(200),
-      valor: z.number().min(0).max(10_000_000),
-      data: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      recorrente: z.boolean().optional(),
-    }).parse(input),
+    z
+      .object({
+        escopo: escopoSchema,
+        tipo: tipoSchema,
+        categoria: z.string().max(80).nullable().optional(),
+        descricao: z.string().min(1).max(200),
+        valor: z.number().min(0).max(10_000_000),
+        data: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        recorrente: z.boolean().optional(),
+      })
+      .parse(input),
   )
   .handler(async ({ data }) => {
     await requireAdminSession();
@@ -60,18 +70,13 @@ export const deleteLancamentoFn = createServerFn({ method: "POST" })
   .inputValidator((input) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data }) => {
     await requireAdminSession();
-    const { error } = await supabaseAdmin
-      .from("financeiro_lancamentos")
-      .delete()
-      .eq("id", data.id);
+    const { error } = await supabaseAdmin.from("financeiro_lancamentos").delete().eq("id", data.id);
     if (error) throw dbError(error);
     return { ok: true };
   });
 
 export const listRecorrentesFn = createServerFn({ method: "POST" })
-  .inputValidator((input) =>
-    z.object({ escopo: escopoSchema.optional() }).parse(input ?? {}),
-  )
+  .inputValidator((input) => z.object({ escopo: escopoSchema.optional() }).parse(input ?? {}))
   .handler(async ({ data }) => {
     await requireAdminSession();
     let q = supabaseAdmin.from("despesas_recorrentes").select("*").order("dia");
@@ -83,14 +88,16 @@ export const listRecorrentesFn = createServerFn({ method: "POST" })
 
 export const addRecorrenteFn = createServerFn({ method: "POST" })
   .inputValidator((input) =>
-    z.object({
-      escopo: escopoSchema,
-      descricao: z.string().min(1).max(200),
-      categoria: z.string().max(80).nullable().optional(),
-      valor: z.number().min(0).max(10_000_000),
-      dia: z.number().int().min(1).max(28),
-      ativo: z.boolean().optional(),
-    }).parse(input),
+    z
+      .object({
+        escopo: escopoSchema,
+        descricao: z.string().min(1).max(200),
+        categoria: z.string().max(80).nullable().optional(),
+        valor: z.number().min(0).max(10_000_000),
+        dia: z.number().int().min(1).max(28),
+        ativo: z.boolean().optional(),
+      })
+      .parse(input),
   )
   .handler(async ({ data }) => {
     await requireAdminSession();
@@ -110,18 +117,13 @@ export const deleteRecorrenteFn = createServerFn({ method: "POST" })
   .inputValidator((input) => z.object({ id: z.string().uuid() }).parse(input))
   .handler(async ({ data }) => {
     await requireAdminSession();
-    const { error } = await supabaseAdmin
-      .from("despesas_recorrentes")
-      .delete()
-      .eq("id", data.id);
+    const { error } = await supabaseAdmin.from("despesas_recorrentes").delete().eq("id", data.id);
     if (error) throw dbError(error);
     return { ok: true };
   });
 
 export const gerarRecorrentesDoMesFn = createServerFn({ method: "POST" })
-  .inputValidator((input) =>
-    z.object({ mes: z.string().regex(/^\d{4}-\d{2}$/) }).parse(input),
-  )
+  .inputValidator((input) => z.object({ mes: z.string().regex(/^\d{4}-\d{2}$/) }).parse(input))
   .handler(async ({ data }) => {
     await requireAdminSession();
     const { data: recs, error: e1 } = await supabaseAdmin

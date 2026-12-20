@@ -26,11 +26,7 @@ import {
   type DiaTreino,
   type Progresso,
 } from "@/lib/types";
-import {
-  getProgress,
-  getTraining,
-  saveProgress,
-} from "@/lib/api/students";
+import { getProgress, getTraining, saveProgress } from "@/lib/api/students";
 import {
   checkinToday,
   createCheckin,
@@ -69,9 +65,7 @@ function AlunoHomePage() {
   const qc = useQueryClient();
   const alunoId = session?.id ?? "";
 
-  const [selected, setSelected] = useState<DiaSemana>(
-    () => currentWeekday() ?? "segunda"
-  );
+  const [selected, setSelected] = useState<DiaSemana>(() => currentWeekday() ?? "segunda");
 
   const treinoQ = useQuery({
     queryKey: ["treino", alunoId],
@@ -253,7 +247,9 @@ function AlunoHomePage() {
         </div>
         <Progress value={pct} className="mt-4 h-2 bg-white/20" />
         <div className="mt-4 flex items-center justify-between text-xs opacity-90">
-          <span>{doneEx} de {totalEx} exercícios</span>
+          <span>
+            {doneEx} de {totalEx} exercícios
+          </span>
           {todayCheckinQ.data ? (
             <span className="inline-flex items-center gap-1">
               <CheckCircle2 className="h-3.5 w-3.5" /> Check-in feito
@@ -280,7 +276,8 @@ function AlunoHomePage() {
             <span className="font-display text-3xl font-bold">
               {statsQ.data.semana}
               <span className="text-sm font-normal text-muted-foreground">
-                {" "}/ {statsQ.data.meta_semanal}
+                {" "}
+                / {statsQ.data.meta_semanal}
               </span>
             </span>
             <span className="text-xs text-muted-foreground">

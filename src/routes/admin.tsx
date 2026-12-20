@@ -76,7 +76,9 @@ function AdminLayout() {
               </Sheet>
               <div>
                 <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Painel</p>
-                <p className="font-display text-base font-semibold leading-none">Admin · {username}</p>
+                <p className="font-display text-base font-semibold leading-none">
+                  Admin · {username}
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -87,7 +89,11 @@ function AdminLayout() {
                 aria-label="Sair"
                 onClick={async () => {
                   clearAdminSession();
-                  try { await logoutAdmin(); } catch {}
+                  try {
+                    await logoutAdmin();
+                  } catch {
+                    /* sessão inválida: segue para login */
+                  }
                   navigate({ to: "/login" });
                 }}
               >
@@ -109,7 +115,10 @@ function SidebarContent() {
   const location = useLocation();
   return (
     <div className="flex h-full flex-col p-4">
-      <Link to="/admin" className="mb-6 flex items-center gap-2 px-2 font-display text-lg font-bold">
+      <Link
+        to="/admin"
+        className="mb-6 flex items-center gap-2 px-2 font-display text-lg font-bold"
+      >
         <span className="grid h-9 w-9 place-items-center rounded-xl bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-md)]">
           <Dumbbell className="h-4 w-4" />
         </span>

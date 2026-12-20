@@ -6,10 +6,15 @@ import { requireAdminSession } from "@/lib/admin-auth.server";
 
 export const listPagamentosFn = createServerFn({ method: "POST" })
   .inputValidator((input) =>
-    z.object({
-      alunoId: z.string().max(120).optional(),
-      mes: z.string().regex(/^\d{4}-\d{2}$/).optional(),
-    }).parse(input ?? {}),
+    z
+      .object({
+        alunoId: z.string().max(120).optional(),
+        mes: z
+          .string()
+          .regex(/^\d{4}-\d{2}$/)
+          .optional(),
+      })
+      .parse(input ?? {}),
   )
   .handler(async ({ data }) => {
     await requireAdminSession();
@@ -23,13 +28,15 @@ export const listPagamentosFn = createServerFn({ method: "POST" })
 
 export const upsertPagamentoFn = createServerFn({ method: "POST" })
   .inputValidator((input) =>
-    z.object({
-      aluno_id: z.string().min(1).max(120),
-      mes_referencia: z.string().regex(/^\d{4}-\d{2}$/),
-      valor: z.number().min(0).max(1_000_000),
-      vencimento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      status: z.string().max(20).optional(),
-    }).parse(input),
+    z
+      .object({
+        aluno_id: z.string().min(1).max(120),
+        mes_referencia: z.string().regex(/^\d{4}-\d{2}$/),
+        valor: z.number().min(0).max(1_000_000),
+        vencimento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        status: z.string().max(20).optional(),
+      })
+      .parse(input),
   )
   .handler(async ({ data }) => {
     await requireAdminSession();
@@ -42,12 +49,14 @@ export const upsertPagamentoFn = createServerFn({ method: "POST" })
 
 export const marcarPagoFn = createServerFn({ method: "POST" })
   .inputValidator((input) =>
-    z.object({
-      id: z.string().uuid(),
-      alunoId: z.string().min(1).max(120),
-      valor: z.number().min(0).max(1_000_000),
-      mes: z.string().regex(/^\d{4}-\d{2}$/),
-    }).parse(input),
+    z
+      .object({
+        id: z.string().uuid(),
+        alunoId: z.string().min(1).max(120),
+        valor: z.number().min(0).max(1_000_000),
+        mes: z.string().regex(/^\d{4}-\d{2}$/),
+      })
+      .parse(input),
   )
   .handler(async ({ data }) => {
     await requireAdminSession();
@@ -93,9 +102,7 @@ export const marcarPendenteFn = createServerFn({ method: "POST" })
   });
 
 export const gerarMensalidadesDoMesFn = createServerFn({ method: "POST" })
-  .inputValidator((input) =>
-    z.object({ mes: z.string().regex(/^\d{4}-\d{2}$/) }).parse(input),
-  )
+  .inputValidator((input) => z.object({ mes: z.string().regex(/^\d{4}-\d{2}$/) }).parse(input))
   .handler(async ({ data }) => {
     await requireAdminSession();
     const { data: alunos, error: e1 } = await supabaseAdmin

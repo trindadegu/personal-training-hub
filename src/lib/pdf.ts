@@ -87,7 +87,10 @@ export function exportProntuarioPDF(opts: {
   });
   y = (doc as any).lastAutoTable.finalY + 18;
 
-  if (y > 720) { doc.addPage(); y = margin; }
+  if (y > 720) {
+    doc.addPage();
+    y = margin;
+  }
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
   doc.text("Histórico de treinos", margin, y);
@@ -107,7 +110,10 @@ export function exportProntuarioPDF(opts: {
   });
   y = (doc as any).lastAutoTable.finalY + 18;
 
-  if (y > 720) { doc.addPage(); y = margin; }
+  if (y > 720) {
+    doc.addPage();
+    y = margin;
+  }
   doc.setFont("helvetica", "bold");
   doc.setFontSize(13);
   doc.text("Pagamentos", margin, y);
@@ -132,7 +138,9 @@ export function exportProntuarioPDF(opts: {
     doc.setPage(i);
     doc.setFontSize(9);
     doc.setTextColor(120);
-    doc.text(`Página ${i} de ${pages}`, W - margin, doc.internal.pageSize.getHeight() - 20, { align: "right" });
+    doc.text(`Página ${i} de ${pages}`, W - margin, doc.internal.pageSize.getHeight() - 20, {
+      align: "right",
+    });
   }
 
   doc.save(`prontuario-${aluno.nome.toLowerCase().replace(/\s+/g, "-")}.pdf`);
@@ -143,7 +151,13 @@ export function exportFinanceiroPDF(opts: {
   mes: string;
   receitas: number;
   despesas: number;
-  lancamentos: Array<{ data: string; tipo: string; categoria: string | null; descricao: string; valor: number }>;
+  lancamentos: Array<{
+    data: string;
+    tipo: string;
+    categoria: string | null;
+    descricao: string;
+    valor: number;
+  }>;
 }) {
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const W = doc.internal.pageSize.getWidth();

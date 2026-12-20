@@ -1,14 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { paymentIdFromWebhookEvent, shouldMarkPaid } from "@/lib/policy";
 
 let _supabase: ReturnType<typeof createClient> | null = null;
 function getSupabase() {
   if (!_supabase) {
-    _supabase = createClient(
-      process.env.SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    );
+    _supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
   }
   return _supabase;
 }
@@ -27,7 +25,7 @@ async function markPagamentoPaid(pagamentoId: string, sessionId: string | null) 
     return;
   }
   // Idempotente: se já está pago (manual ou outro webhook), não duplica nada.
-  if ((pag as any).status === "pago") {
+  if (!shouldMarkPaid((pag as any).status)) {
     // Apenas grava o session_id se ainda não estava preenchido (auditoria).
     if (sessionId && !(pag as any).stripe_session_id) {
       await (supabase as any)
@@ -75,8 +73,7 @@ async function handleWebhook(req: Request, env: StripeEnv) {
     case "checkout.session.completed":
     case "transaction.completed": {
       const obj = event.data.object as any;
-      const pagamentoId =
-        obj?.metadata?.pagamento_id || obj?.client_reference_id;
+      const pagamentoId = paymentIdFromWebhookEvent(event as any);
       const sessionId = obj?.id ?? null;
       if (pagamentoId) await markPagamentoPaid(pagamentoId, sessionId);
       break;
@@ -105,4 +102,3 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
     },
   },
 });
-

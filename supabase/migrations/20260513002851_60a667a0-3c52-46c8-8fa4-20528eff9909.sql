@@ -70,7 +70,7 @@ create table public.admin_credentials (
 
 -- Seed: credencial admin padrão
 insert into public.admin_credentials (id, username, password, whatsapp)
-values (1, 'italo', 'italoruan123', '5585981521490');
+values (1, 'admin-demo', 'TROQUE-ESTA-SENHA-ANTES-DE-USAR', null);
 
 -- RLS: ativa em todas as tabelas, com policies públicas (modelo de sessão local)
 alter table public.alunos enable row level security;

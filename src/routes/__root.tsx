@@ -34,7 +34,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
 
@@ -89,7 +89,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Acessoria Atlântida" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Acessoria Atlântida — Sistema de Treinos" },
-      { name: "twitter:description", content: "Treinos personalizados, check-in e acompanhamento mensal." },
+      {
+        name: "twitter:description",
+        content: "Treinos personalizados, check-in e acompanhamento mensal.",
+      },
     ],
     links: [
       {

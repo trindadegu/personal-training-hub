@@ -11,16 +11,25 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
 } from "@/components/ui/dialog";
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import {
-  listPlanosAdmin, createPlano, updatePlano, deletePlano,
-} from "@/lib/api/planos";
+import { listPlanosAdmin, createPlano, updatePlano, deletePlano } from "@/lib/api/planos";
 import type { Plano } from "@/lib/types";
 import { formatBRL } from "@/lib/api/config";
 
@@ -38,7 +47,12 @@ interface FormState {
 }
 
 const empty: FormState = {
-  nome: "", descricao: "", preco_mensal: "", beneficios: "", ordem: "0", ativo: true,
+  nome: "",
+  descricao: "",
+  preco_mensal: "",
+  beneficios: "",
+  ordem: "0",
+  ativo: true,
 };
 
 function toForm(p: Plano): FormState {
@@ -53,7 +67,10 @@ function toForm(p: Plano): FormState {
 }
 
 function fromForm(f: FormState) {
-  const beneficios = f.beneficios.split("\n").map((s) => s.trim()).filter(Boolean);
+  const beneficios = f.beneficios
+    .split("\n")
+    .map((s) => s.trim())
+    .filter(Boolean);
   return {
     nome: f.nome.trim(),
     descricao: f.descricao.trim() || null,
@@ -135,7 +152,9 @@ function PlanosPage() {
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button onClick={openNew}><Plus className="h-4 w-4" /> Novo plano</Button>
+            <Button onClick={openNew}>
+              <Plus className="h-4 w-4" /> Novo plano
+            </Button>
           </DialogTrigger>
           <DialogContent className="max-h-[90vh] overflow-y-auto">
             <DialogHeader>
@@ -197,8 +216,12 @@ function PlanosPage() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setOpen(false)}>Cancelar</Button>
-              <Button onClick={save} disabled={saving}>Salvar</Button>
+              <Button variant="outline" onClick={() => setOpen(false)}>
+                Cancelar
+              </Button>
+              <Button onClick={save} disabled={saving}>
+                Salvar
+              </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -207,9 +230,11 @@ function PlanosPage() {
       {isLoading ? (
         <p className="text-sm text-muted-foreground">Carregando…</p>
       ) : planos.length === 0 ? (
-        <Card><CardContent className="p-10 text-center text-sm text-muted-foreground">
-          Nenhum plano cadastrado.
-        </CardContent></Card>
+        <Card>
+          <CardContent className="p-10 text-center text-sm text-muted-foreground">
+            Nenhum plano cadastrado.
+          </CardContent>
+        </Card>
       ) : (
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {planos.map((p, i) => (
@@ -236,9 +261,7 @@ function PlanosPage() {
                       </span>
                     </div>
                   </div>
-                  {p.descricao && (
-                    <p className="text-xs text-muted-foreground">{p.descricao}</p>
-                  )}
+                  {p.descricao && <p className="text-xs text-muted-foreground">{p.descricao}</p>}
                   <ul className="space-y-1 text-xs">
                     {(p.beneficios ?? []).map((b, idx) => (
                       <li key={idx} className="flex items-start gap-1.5">
@@ -266,9 +289,7 @@ function PlanosPage() {
                         </AlertDialogHeader>
                         <AlertDialogFooter>
                           <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                          <AlertDialogAction onClick={() => remove(p)}>
-                            Remover
-                          </AlertDialogAction>
+                          <AlertDialogAction onClick={() => remove(p)}>Remover</AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>
                     </AlertDialog>

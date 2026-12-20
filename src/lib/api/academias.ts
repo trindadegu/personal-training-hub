@@ -41,9 +41,9 @@ export async function deleteAcademia(id: string): Promise<void> {
 }
 
 /** Geocoding via OpenStreetMap (Nominatim). Sem chave de API. */
-export async function geocodeAddress(query: string): Promise<
-  Array<{ display: string; lat: number; lng: number }>
-> {
+export async function geocodeAddress(
+  query: string,
+): Promise<Array<{ display: string; lat: number; lng: number }>> {
   const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&q=${encodeURIComponent(query)}`;
   const res = await fetch(url, {
     headers: { "Accept-Language": "pt-BR" },

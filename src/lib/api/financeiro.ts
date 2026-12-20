@@ -43,7 +43,11 @@ export async function listLancamentos(opts?: { escopo?: Escopo; from?: string; t
   return rows as unknown as Lancamento[];
 }
 
-export async function addLancamento(input: Omit<Lancamento, "id" | "created_at" | "recorrente_id" | "aluno_id" | "pagamento_id"> & { recorrente?: boolean }) {
+export async function addLancamento(
+  input: Omit<Lancamento, "id" | "created_at" | "recorrente_id" | "aluno_id" | "pagamento_id"> & {
+    recorrente?: boolean;
+  },
+) {
   await addLancamentoFn({
     data: {
       escopo: input.escopo,
@@ -66,7 +70,11 @@ export async function listRecorrentes(escopo?: Escopo): Promise<Recorrente[]> {
   return rows as unknown as Recorrente[];
 }
 
-export async function addRecorrente(input: Omit<Recorrente, "id" | "created_at" | "ultimo_gerado_mes" | "ativo"> & { ativo?: boolean }) {
+export async function addRecorrente(
+  input: Omit<Recorrente, "id" | "created_at" | "ultimo_gerado_mes" | "ativo"> & {
+    ativo?: boolean;
+  },
+) {
   await addRecorrenteFn({
     data: {
       escopo: input.escopo,
@@ -104,7 +112,8 @@ export interface ResumoMes {
 }
 
 export function resumo(lanc: Lancamento[]): ResumoMes {
-  let r = 0, d = 0;
+  let r = 0,
+    d = 0;
   for (const l of lanc) {
     if (l.tipo === "receita") r += Number(l.valor);
     else d += Number(l.valor);

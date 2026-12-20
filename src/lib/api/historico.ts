@@ -43,7 +43,7 @@ export async function registerCompletedSession(params: {
 export async function listHistorico(
   alunoId: string,
   fromISO: string,
-  toISO: string
+  toISO: string,
 ): Promise<HistoricoEntry[]> {
   return ((await listHistoricoFn({ data: { alunoId, fromISO, toISO } })) ?? []) as HistoricoEntry[];
 }

@@ -10,15 +10,30 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import {
-  Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
 } from "@/components/ui/dialog";
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import {
-  listAcademiasAdmin, createAcademia, updateAcademia, deleteAcademia, geocodeAddress,
+  listAcademiasAdmin,
+  createAcademia,
+  updateAcademia,
+  deleteAcademia,
+  geocodeAddress,
 } from "@/lib/api/academias";
 import type { Academia } from "@/lib/types";
 
@@ -36,7 +51,12 @@ interface FormState {
 }
 
 const empty: FormState = {
-  nome: "", endereco: "", lat: "", lng: "", raio_metros: "150", ativo: true,
+  nome: "",
+  endereco: "",
+  lat: "",
+  lng: "",
+  raio_metros: "150",
+  ativo: true,
 };
 
 function toForm(a: Academia): FormState {
@@ -153,7 +173,9 @@ function AcademiasPage() {
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild>
-            <Button onClick={openNew}><Plus className="h-4 w-4" /> Nova academia</Button>
+            <Button onClick={openNew}>
+              <Plus className="h-4 w-4" /> Nova academia
+            </Button>
           </DialogTrigger>
           <DialogContent className="max-h-[90vh] overflow-y-auto">
             <DialogHeader>
@@ -186,9 +208,11 @@ function AcademiasPage() {
                     disabled={searching}
                     aria-label="Buscar coordenadas"
                   >
-                    {searching
-                      ? <Loader2 className="h-4 w-4 animate-spin" />
-                      : <Search className="h-4 w-4" />}
+                    {searching ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <Search className="h-4 w-4" />
+                    )}
                   </Button>
                 </div>
                 {searchResults.length > 0 && (
@@ -245,8 +269,12 @@ function AcademiasPage() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setOpen(false)}>Cancelar</Button>
-              <Button onClick={save} disabled={saving}>Salvar</Button>
+              <Button variant="outline" onClick={() => setOpen(false)}>
+                Cancelar
+              </Button>
+              <Button onClick={save} disabled={saving}>
+                Salvar
+              </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -255,9 +283,12 @@ function AcademiasPage() {
       {isLoading ? (
         <p className="text-sm text-muted-foreground">Carregando…</p>
       ) : academias.length === 0 ? (
-        <Card><CardContent className="p-10 text-center text-sm text-muted-foreground">
-          Nenhuma academia cadastrada. Enquanto não houver, o check-in aceita qualquer localização.
-        </CardContent></Card>
+        <Card>
+          <CardContent className="p-10 text-center text-sm text-muted-foreground">
+            Nenhuma academia cadastrada. Enquanto não houver, o check-in aceita qualquer
+            localização.
+          </CardContent>
+        </Card>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
           {academias.map((a, i) => (
@@ -274,14 +305,21 @@ function AcademiasPage() {
                       <MapPin className="h-4 w-4 text-primary" /> {a.nome}
                     </p>
                     {a.endereco && (
-                      <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{a.endereco}</p>
+                      <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                        {a.endereco}
+                      </p>
                     )}
                     <p className="mt-1 text-[11px] text-muted-foreground">
                       {a.lat.toFixed(5)}, {a.lng.toFixed(5)} · raio {a.raio_metros}m
                     </p>
                   </div>
                   <div className="flex flex-col items-end gap-2">
-                    <Button variant="ghost" size="icon" onClick={() => openEdit(a)} aria-label="Editar">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => openEdit(a)}
+                      aria-label="Editar"
+                    >
                       <Pencil className="h-4 w-4" />
                     </Button>
                     <AlertDialog>
@@ -293,7 +331,9 @@ function AcademiasPage() {
                       <AlertDialogContent>
                         <AlertDialogHeader>
                           <AlertDialogTitle>Remover {a.nome}?</AlertDialogTitle>
-                          <AlertDialogDescription>Esta ação não pode ser desfeita.</AlertDialogDescription>
+                          <AlertDialogDescription>
+                            Esta ação não pode ser desfeita.
+                          </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
                           <AlertDialogCancel>Cancelar</AlertDialogCancel>

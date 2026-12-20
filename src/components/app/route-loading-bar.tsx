@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 export function RouteLoadingBar() {
   const isRouting = useRouterState({
-    select: (s) => s.isLoading || s.isTransitioning,
+    select: (s) => s.isLoading || s.status === "pending",
   });
   const fetching = useIsFetching();
   const mutating = useIsMutating();

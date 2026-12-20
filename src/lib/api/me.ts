@@ -23,7 +23,10 @@ export async function getMyPagamentos(): Promise<Pagamento[]> {
 export async function getMyNotas(): Promise<Nota[]> {
   return ((await myNotasFn()) as Nota[]) ?? [];
 }
-export async function updateMyProfile(patch: { telefone?: string | null; objetivo?: string | null }): Promise<void> {
+export async function updateMyProfile(patch: {
+  telefone?: string | null;
+  objetivo?: string | null;
+}): Promise<void> {
   await updateMyProfileFn({ data: patch });
 }
 export async function uploadMyAvatar(base64: string, mime: string): Promise<void> {

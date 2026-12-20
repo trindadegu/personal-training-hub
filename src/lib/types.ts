@@ -1,11 +1,4 @@
-export type DiaSemana =
-  | "segunda"
-  | "terca"
-  | "quarta"
-  | "quinta"
-  | "sexta"
-  | "sabado"
-  | "domingo";
+export type DiaSemana = "segunda" | "terca" | "quarta" | "quinta" | "sexta" | "sabado" | "domingo";
 
 export const DIAS: DiaSemana[] = [
   "segunda",

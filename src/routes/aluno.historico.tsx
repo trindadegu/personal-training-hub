@@ -1,15 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
   CalendarDays,
   ChevronLeft,
@@ -55,9 +47,7 @@ function HistoricoPage() {
   const alunoId = session?.id ?? "";
 
   const today = new Date();
-  const [cursor, setCursor] = useState(
-    () => new Date(today.getFullYear(), today.getMonth(), 1)
-  );
+  const [cursor, setCursor] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
 
   const monthStart = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
   const monthEnd = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0);
@@ -108,7 +98,11 @@ function HistoricoPage() {
     <div className="space-y-6">
       {/* Stats cards */}
       <div className="grid grid-cols-3 gap-3">
-        <StatCard icon={<Trophy className="h-4 w-4" />} label="Treinos" value={String(totalSessions)} />
+        <StatCard
+          icon={<Trophy className="h-4 w-4" />}
+          label="Treinos"
+          value={String(totalSessions)}
+        />
         <StatCard icon={<Target className="h-4 w-4" />} label="Adesão" value={`${adherence}%`} />
         <StatCard icon={<Flame className="h-4 w-4" />} label="Sequência" value={`${streak}d`} />
       </div>
@@ -116,7 +110,12 @@ function HistoricoPage() {
       {/* Month nav */}
       <section className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-sm)]">
         <div className="flex items-center justify-between">
-          <Button variant="ghost" size="icon" onClick={() => changeMonth(-1)} aria-label="Mês anterior">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => changeMonth(-1)}
+            aria-label="Mês anterior"
+          >
             <ChevronLeft className="h-4 w-4" />
           </Button>
           <h3 className="font-display text-lg font-semibold">
@@ -173,8 +172,21 @@ function HistoricoPage() {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-              <XAxis dataKey="semana" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} />
-              <YAxis allowDecimals={false} stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} width={20} />
+              <XAxis
+                dataKey="semana"
+                stroke="var(--muted-foreground)"
+                fontSize={11}
+                tickLine={false}
+                axisLine={false}
+              />
+              <YAxis
+                allowDecimals={false}
+                stroke="var(--muted-foreground)"
+                fontSize={11}
+                tickLine={false}
+                axisLine={false}
+                width={20}
+              />
               <Tooltip
                 cursor={{ fill: "color-mix(in oklab, var(--muted) 40%, transparent)" }}
                 contentStyle={{
@@ -269,15 +281,7 @@ function HistoricoPage() {
   );
 }
 
-function StatCard({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-}) {
+function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-sm)]">
       <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">

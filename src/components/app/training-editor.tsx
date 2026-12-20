@@ -5,7 +5,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { DIAS, DIA_LABEL, DIA_SHORT, type DiaSemana, type TreinoSemana, emptyTraining } from "@/lib/types";
+import {
+  DIAS,
+  DIA_LABEL,
+  DIA_SHORT,
+  type DiaSemana,
+  type TreinoSemana,
+  emptyTraining,
+} from "@/lib/types";
 
 function normalize(v: TreinoSemana | null | undefined): TreinoSemana {
   const base = emptyTraining();
@@ -104,7 +111,12 @@ export function TrainingEditor({ value, onChange }: Props) {
                       onChange={(e) => updateExercise(i, { video: e.target.value })}
                       placeholder="Link do vídeo (opcional)"
                     />
-                    <Button variant="ghost" size="icon" onClick={() => removeExercise(i)} aria-label="Remover">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => removeExercise(i)}
+                      aria-label="Remover"
+                    >
                       <Trash2 className="h-4 w-4 text-destructive" />
                     </Button>
                   </CardContent>

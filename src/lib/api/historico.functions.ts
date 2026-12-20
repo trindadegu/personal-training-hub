@@ -3,7 +3,10 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { requireAdminSession } from "@/lib/admin-auth.server";
-import { requireStudentSessionFor, requireAdminOrStudentSessionFor } from "@/lib/student-auth.server";
+import {
+  requireStudentSessionFor,
+  requireAdminOrStudentSessionFor,
+} from "@/lib/student-auth.server";
 
 const ExSchema = z.object({
   name: z.string().min(1).max(300),

@@ -44,8 +44,14 @@ export const Route = createFileRoute("/admin/alunos")({
 
 function AlunosPage() {
   const qc = useQueryClient();
-  const { data: alunos = [], isLoading } = useQuery({ queryKey: ["alunos"], queryFn: listStudents });
-  const { data: planosAll = [] } = useQuery({ queryKey: ["planos-admin"], queryFn: listPlanosAdmin });
+  const { data: alunos = [], isLoading } = useQuery({
+    queryKey: ["alunos"],
+    queryFn: listStudents,
+  });
+  const { data: planosAll = [] } = useQuery({
+    queryKey: ["planos-admin"],
+    queryFn: listPlanosAdmin,
+  });
   const planos = planosAll.filter((p: any) => p.ativo);
   const [open, setOpen] = useState(false);
   const [nome, setNome] = useState("");
@@ -58,9 +64,7 @@ function AlunosPage() {
 
   const planoEscolhido = planos.find((p: any) => p.id === planoId);
 
-  const filtered = alunos.filter((a) =>
-    a.nome.toLowerCase().includes(filter.toLowerCase()),
-  );
+  const filtered = alunos.filter((a) => a.nome.toLowerCase().includes(filter.toLowerCase()));
 
   async function add() {
     if (!nome.trim() || !planoId) return;
@@ -118,11 +122,21 @@ function AlunosPage() {
             <div className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="nome">Nome</Label>
-                <Input id="nome" value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Nome completo" />
+                <Input
+                  id="nome"
+                  value={nome}
+                  onChange={(e) => setNome(e.target.value)}
+                  placeholder="Nome completo"
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="tel">Telefone (opcional)</Label>
-                <Input id="tel" value={tel} onChange={(e) => setTel(e.target.value)} placeholder="(85) 99999-9999" />
+                <Input
+                  id="tel"
+                  value={tel}
+                  onChange={(e) => setTel(e.target.value)}
+                  placeholder="(85) 99999-9999"
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="plano">Plano contratado *</Label>
@@ -135,7 +149,11 @@ function AlunosPage() {
                   }}
                 >
                   <SelectTrigger id="plano">
-                    <SelectValue placeholder={planos.length ? "Selecione um plano" : "Cadastre planos primeiro"} />
+                    <SelectValue
+                      placeholder={
+                        planos.length ? "Selecione um plano" : "Cadastre planos primeiro"
+                      }
+                    />
                   </SelectTrigger>
                   <SelectContent>
                     {planos.map((p: any) => (
@@ -150,26 +168,43 @@ function AlunosPage() {
                     {planoEscolhido.descricao && (
                       <p className="text-xs text-muted-foreground">{planoEscolhido.descricao}</p>
                     )}
-                    {Array.isArray(planoEscolhido.beneficios) && planoEscolhido.beneficios.length > 0 && (
-                      <ul className="mt-2 flex flex-wrap gap-1.5">
-                        {planoEscolhido.beneficios.map((b: string, i: number) => (
-                          <li key={i} className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
-                            {b}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    {Array.isArray(planoEscolhido.beneficios) &&
+                      planoEscolhido.beneficios.length > 0 && (
+                        <ul className="mt-2 flex flex-wrap gap-1.5">
+                          {planoEscolhido.beneficios.map((b: string, i: number) => (
+                            <li
+                              key={i}
+                              className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary"
+                            >
+                              {b}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                   </div>
                 )}
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label htmlFor="valor">Mensalidade (R$)</Label>
-                  <Input id="valor" inputMode="decimal" value={valor} onChange={(e) => setValor(e.target.value)} placeholder="150,00" />
+                  <Input
+                    id="valor"
+                    inputMode="decimal"
+                    value={valor}
+                    onChange={(e) => setValor(e.target.value)}
+                    placeholder="150,00"
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="dia">Vence dia</Label>
-                  <Input id="dia" type="number" min={1} max={28} value={dia} onChange={(e) => setDia(e.target.value)} />
+                  <Input
+                    id="dia"
+                    type="number"
+                    min={1}
+                    max={28}
+                    value={dia}
+                    onChange={(e) => setDia(e.target.value)}
+                  />
                 </div>
               </div>
               <p className="rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
@@ -177,8 +212,12 @@ function AlunosPage() {
               </p>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setOpen(false)}>Cancelar</Button>
-              <Button onClick={add} disabled={saving || !nome.trim() || !planoId}>Criar</Button>
+              <Button variant="outline" onClick={() => setOpen(false)}>
+                Cancelar
+              </Button>
+              <Button onClick={add} disabled={saving || !nome.trim() || !planoId}>
+                Criar
+              </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -226,7 +265,9 @@ function AlunosPage() {
                           <p className="truncate text-xs text-muted-foreground">{a.telefone}</p>
                         )}
                         <p className="mt-0.5 text-xs text-muted-foreground">
-                          {a.valor_mensalidade ? formatBRL(Number(a.valor_mensalidade)) : "Sem mensalidade"}
+                          {a.valor_mensalidade
+                            ? formatBRL(Number(a.valor_mensalidade))
+                            : "Sem mensalidade"}
                           {a.dia_vencimento ? ` · vence dia ${a.dia_vencimento}` : ""}
                         </p>
                       </Link>
@@ -271,7 +312,9 @@ function AlunosPage() {
                         </AlertDialogHeader>
                         <AlertDialogFooter>
                           <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                          <AlertDialogAction onClick={() => remove(a.id)}>Remover</AlertDialogAction>
+                          <AlertDialogAction onClick={() => remove(a.id)}>
+                            Remover
+                          </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>
                     </AlertDialog>

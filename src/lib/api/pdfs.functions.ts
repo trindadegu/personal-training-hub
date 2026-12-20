@@ -58,7 +58,7 @@ export const uploadPdfAdminFn = createServerFn({ method: "POST" })
     await requireAdminSession();
     const raw = data.base64.replace(/^data:[^;]+;base64,/, "");
     const bytes = Buffer.from(raw, "base64");
-    const safeName = data.nome.replace(/[^a-zA-Z0-9_\-\. ]/g, "_");
+    const safeName = data.nome.replace(/[^a-zA-Z0-9_\-[.] ]/g, "_");
     const path = `treinos/${data.alunoId}/${Date.now()}-${safeName}.pdf`;
     const { error: upErr } = await supabaseAdmin.storage
       .from("treino-pdfs")

@@ -57,9 +57,7 @@ function PagamentosPage() {
         <CardContent className="p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs uppercase tracking-wider text-muted-foreground">
-                Plano atual
-              </p>
+              <p className="text-xs uppercase tracking-wider text-muted-foreground">Plano atual</p>
               <p className="mt-1 font-display text-lg font-bold">
                 {plano?.nome ?? "Sem plano vinculado"}
               </p>
@@ -101,9 +99,7 @@ function PagamentosPage() {
               <Card key={p.id}>
                 <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="font-display font-semibold">
-                      {mesLabel(p.mes_referencia)}
-                    </p>
+                    <p className="font-display font-semibold">{mesLabel(p.mes_referencia)}</p>
                     <p className="text-xs text-muted-foreground">
                       Vence {formatDateBR(p.vencimento)} · {formatBRL(Number(p.valor))}
                     </p>

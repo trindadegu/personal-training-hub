@@ -8,11 +8,7 @@ import { requireStudentSession, requireAdminOrStudentSessionFor } from "@/lib/st
 export const myProfileFn = createServerFn({ method: "GET" }).handler(async () => {
   const session = await requireStudentSession();
   const id = session.data!.alunoId!;
-  const { data, error } = await supabaseAdmin
-    .from("alunos")
-    .select("*")
-    .eq("id", id)
-    .maybeSingle();
+  const { data, error } = await supabaseAdmin.from("alunos").select("*").eq("id", id).maybeSingle();
   if (error) throw dbError(error);
   return data;
 });

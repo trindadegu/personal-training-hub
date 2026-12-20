@@ -28,12 +28,17 @@ export function mesLabel(mes: string): string {
   return d.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
 }
 
-export async function listPagamentos(filter?: { alunoId?: string; mes?: string }): Promise<Pagamento[]> {
+export async function listPagamentos(filter?: {
+  alunoId?: string;
+  mes?: string;
+}): Promise<Pagamento[]> {
   const rows = await listPagamentosFn({ data: filter ?? {} });
   return rows as unknown as Pagamento[];
 }
 
-export async function upsertPagamento(p: Omit<Pagamento, "id" | "created_at" | "pago_em" | "status"> & { status?: string }) {
+export async function upsertPagamento(
+  p: Omit<Pagamento, "id" | "created_at" | "pago_em" | "status"> & { status?: string },
+) {
   await upsertPagamentoFn({
     data: {
       aluno_id: p.aluno_id,

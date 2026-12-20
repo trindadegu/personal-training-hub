@@ -4,11 +4,16 @@ import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { requireAdminSession } from "@/lib/admin-auth.server";
 
-const KeySchema = z.string().min(1).max(120).regex(/^[a-zA-Z0-9_\-.]+$/);
+const KeySchema = z
+  .string()
+  .min(1)
+  .max(120)
+  .regex(/^[a-zA-Z0-9_\-.]+$/);
 
 export const getConfigFn = createServerFn({ method: "POST" })
   .inputValidator((input) => z.object({ chave: KeySchema }).parse(input))
   .handler(async ({ data }) => {
+    await requireAdminSession();
     const { data: row, error } = await supabaseAdmin
       .from("configuracoes")
       .select("valor")

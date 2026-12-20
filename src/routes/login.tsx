@@ -8,7 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ThemeToggle } from "@/components/app/theme-toggle";
 import { WhatsappFab } from "@/components/app/whatsapp-fab";
 import { listStudentsPublic } from "@/lib/api/students";
@@ -64,7 +70,10 @@ function LoginPage() {
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md"
       >
-        <Link to="/" className="mb-8 flex items-center justify-center gap-2 font-display text-xl font-bold">
+        <Link
+          to="/"
+          className="mb-8 flex items-center justify-center gap-2 font-display text-xl font-bold"
+        >
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow)]">
             <Dumbbell className="h-5 w-5" />
           </span>
@@ -72,7 +81,11 @@ function LoginPage() {
         </Link>
 
         <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-lg)] md:p-8">
-          <Tabs value={tab} onValueChange={(v) => setTab(v as "admin" | "student")} className="w-full">
+          <Tabs
+            value={tab}
+            onValueChange={(v) => setTab(v as "admin" | "student")}
+            className="w-full"
+          >
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="admin">Admin</TabsTrigger>
               <TabsTrigger value="student">Aluno</TabsTrigger>
@@ -125,7 +138,13 @@ function AdminLoginForm({ onDone }: { onDone: () => void }) {
     <form onSubmit={submit} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="user">Usuário</Label>
-        <Input id="user" value={user} onChange={(e) => setUser(e.target.value)} required autoComplete="username" />
+        <Input
+          id="user"
+          value={user}
+          onChange={(e) => setUser(e.target.value)}
+          required
+          autoComplete="username"
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="pwd">Senha</Label>
@@ -183,7 +202,10 @@ function StudentLoginForm({ onDone }: { onDone: () => void }) {
     queryFn: listStudentsPublic,
   });
 
-  const { data: adminWpp } = useQuery({ queryKey: ["admin-whatsapp-public"], queryFn: getAdminWhatsapp });
+  const { data: adminWpp } = useQuery({
+    queryKey: ["admin-whatsapp-public"],
+    queryFn: getAdminWhatsapp,
+  });
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

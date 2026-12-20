@@ -8,12 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { TrainingEditor } from "@/components/app/training-editor";
-import {
-  getDefaultTraining,
-  getTraining,
-  listStudents,
-  saveTraining,
-} from "@/lib/api/students";
+import { getDefaultTraining, getTraining, listStudents, saveTraining } from "@/lib/api/students";
 import { emptyTraining, type TreinoSemana } from "@/lib/types";
 
 export const Route = createFileRoute("/admin/treinos")({
@@ -28,10 +23,7 @@ function TreinosPage() {
   const [saving, setSaving] = useState(false);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const alunoSelecionado = useMemo(
-    () => alunos.find((a) => a.id === alunoId),
-    [alunos, alunoId],
-  );
+  const alunoSelecionado = useMemo(() => alunos.find((a) => a.id === alunoId), [alunos, alunoId]);
   const filtrados = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return alunos;
@@ -128,10 +120,7 @@ function TreinosPage() {
                       )}
                     >
                       <Check
-                        className={cn(
-                          "h-4 w-4",
-                          alunoId === a.id ? "opacity-100" : "opacity-0",
-                        )}
+                        className={cn("h-4 w-4", alunoId === a.id ? "opacity-100" : "opacity-0")}
                       />
                       {a.nome}
                     </button>
@@ -154,7 +143,11 @@ function TreinosPage() {
                 Aplicar treino padrão
               </Button>
               <Button onClick={save} disabled={saving} className="ml-auto">
-                {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+                {saving ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Save className="h-4 w-4" />
+                )}
                 Salvar
               </Button>
             </div>

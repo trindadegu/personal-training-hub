@@ -31,9 +31,14 @@ function ConfigPage() {
     }
   }, [cfg]);
 
-  const { data: msgTpl } = useQuery({ queryKey: ["cfg-msg"], queryFn: () => getConfig("mensagem_cobranca") });
+  const { data: msgTpl } = useQuery({
+    queryKey: ["cfg-msg"],
+    queryFn: () => getConfig("mensagem_cobranca"),
+  });
   const [mensagem, setMensagem] = useState("");
-  useEffect(() => { if (msgTpl) setMensagem(msgTpl); }, [msgTpl]);
+  useEffect(() => {
+    if (msgTpl) setMensagem(msgTpl);
+  }, [msgTpl]);
 
   async function save() {
     setSaving(true);
@@ -117,7 +122,8 @@ function ConfigPage() {
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-xs text-muted-foreground">
-            Variáveis disponíveis: <code>{"{nome}"}</code>, <code>{"{mes}"}</code>, <code>{"{valor}"}</code>, <code>{"{vencimento}"}</code>.
+            Variáveis disponíveis: <code>{"{nome}"}</code>, <code>{"{mes}"}</code>,{" "}
+            <code>{"{valor}"}</code>, <code>{"{vencimento}"}</code>.
           </p>
           <Textarea rows={5} value={mensagem} onChange={(e) => setMensagem(e.target.value)} />
           <Button onClick={save} disabled={saving}>

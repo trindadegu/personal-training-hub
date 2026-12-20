@@ -15,7 +15,12 @@ export function requestLocation(): Promise<GeoResult> {
       return;
     }
     navigator.geolocation.getCurrentPosition(
-      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: pos.coords.accuracy }),
+      (pos) =>
+        resolve({
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          accuracy: pos.coords.accuracy,
+        }),
       (err) => {
         const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
         const isIOS = /iPhone|iPad|iPod/.test(ua);
@@ -33,7 +38,7 @@ export function requestLocation(): Promise<GeoResult> {
         }
         reject(new Error(msg));
       },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 },
     );
   });
 }
@@ -51,7 +56,11 @@ export function formatDistance(m: number): string {
   return `${(m / 1000).toFixed(2)} km`;
 }
 
-export async function fetchNearbyGyms(lat: number, lng: number, radiusM = 1500): Promise<NearbyGym[]> {
+export async function fetchNearbyGyms(
+  lat: number,
+  lng: number,
+  radiusM = 1500,
+): Promise<NearbyGym[]> {
   // Agora chama a server function, que roda no servidor (sem CORS)
   const gyms = await fetchNearbyGymsFn({ data: { lat, lng, radiusM } });
   return gyms as NearbyGym[];

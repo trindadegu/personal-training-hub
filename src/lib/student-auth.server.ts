@@ -2,7 +2,9 @@
 // Do NOT import this file from client code; the `.server.ts` extension is
 // blocked from the client bundle.
 import { useSession } from "@tanstack/react-start/server";
+import { sessionCookie, sessionPassword } from "@/lib/session-secret.server";
 import { getAdminSession } from "@/lib/admin-auth.server";
+import { canAccessStudent } from "@/lib/policy";
 
 interface StudentSessionData {
   alunoId?: string;
@@ -10,26 +12,13 @@ interface StudentSessionData {
   loggedInAt?: number;
 }
 
-function sessionPassword(): string {
-  const base = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!base) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set");
-  return `atlantida-student:${base}`.padEnd(48, "0");
-}
-
-const isProd = process.env.NODE_ENV === "production";
-
 const SESSION_CONFIG = {
   get password() {
-    return sessionPassword();
+    return sessionPassword("student");
   },
   name: "atlantida_student",
   maxAge: 60 * 60 * 24 * 30, // 30 days
-  cookie: {
-    httpOnly: true,
-    secure: isProd,
-    sameSite: (isProd ? "none" : "lax") as "none" | "lax",
-    path: "/",
-  },
+  cookie: sessionCookie,
 };
 
 export async function getStudentSession() {
@@ -50,7 +39,7 @@ export async function requireStudentSession() {
  */
 export async function requireStudentSessionFor(alunoId: string) {
   const session = await requireStudentSession();
-  if (session.data?.alunoId !== alunoId) {
+  if (!canAccessStudent(session.data, alunoId)) {
     throw new Response("Forbidden", { status: 403 });
   }
   return session;
@@ -64,6 +53,6 @@ export async function requireAdminOrStudentSessionFor(alunoId: string) {
   const admin = await getAdminSession();
   if (admin.data?.username) return { kind: "admin" as const };
   const student = await getStudentSession();
-  if (student.data?.alunoId === alunoId) return { kind: "student" as const };
+  if (canAccessStudent(student.data, alunoId)) return { kind: "student" as const };
   throw new Response("Unauthorized", { status: 401 });
 }

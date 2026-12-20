@@ -71,9 +71,7 @@ export const deleteAcademiaFn = createServerFn({ method: "POST" })
   });
 
 /** Helper compartilhado: distância em metros entre dois pontos (Haversine). */
-export function haversineMeters(
-  lat1: number, lng1: number, lat2: number, lng2: number,
-): number {
+export function haversineMeters(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const R = 6371000;
   const toRad = (v: number) => (v * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);

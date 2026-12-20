@@ -25,11 +25,23 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { findStudent, updateStudent } from "@/lib/api/students";
 import { listHistoricoAll } from "@/lib/api/historico";
 import { listNotas, createNota, deleteNota } from "@/lib/api/notas";
-import { listPagamentos, marcarPago, marcarPendente, gerarMensalidadesDoMes, mesLabel } from "@/lib/api/pagamentos";
+import {
+  listPagamentos,
+  marcarPago,
+  marcarPendente,
+  gerarMensalidadesDoMes,
+  mesLabel,
+} from "@/lib/api/pagamentos";
 import { listPdfsAdmin, uploadPdf, deletePdf } from "@/lib/api/pdfs";
 import { getConfig, whatsappLink, formatBRL, formatDateBR } from "@/lib/api/config";
 import { exportProntuarioPDF } from "@/lib/pdf";
@@ -45,9 +57,18 @@ function AlunoDetail() {
 
   const { data: aluno } = useQuery({ queryKey: ["aluno", id], queryFn: () => findStudent(id) });
   const { data: notas = [] } = useQuery({ queryKey: ["notas", id], queryFn: () => listNotas(id) });
-  const { data: historico = [] } = useQuery({ queryKey: ["historico-all", id], queryFn: () => listHistoricoAll(id) });
-  const { data: pagamentos = [] } = useQuery({ queryKey: ["pagamentos", id], queryFn: () => listPagamentos({ alunoId: id }) });
-  const { data: pdfs = [] } = useQuery({ queryKey: ["pdfs", id], queryFn: () => listPdfsAdmin(id) });
+  const { data: historico = [] } = useQuery({
+    queryKey: ["historico-all", id],
+    queryFn: () => listHistoricoAll(id),
+  });
+  const { data: pagamentos = [] } = useQuery({
+    queryKey: ["pagamentos", id],
+    queryFn: () => listPagamentos({ alunoId: id }),
+  });
+  const { data: pdfs = [] } = useQuery({
+    queryKey: ["pdfs", id],
+    queryFn: () => listPdfsAdmin(id),
+  });
 
   if (!aluno) return <p className="text-sm text-muted-foreground">Carregando...</p>;
 
@@ -68,13 +89,18 @@ function AlunoDetail() {
           <div>
             <h1 className="font-display text-2xl font-bold leading-tight">{aluno.nome}</h1>
             <p className="text-xs text-muted-foreground">
-              {aluno.telefone ?? "Sem telefone"} · {aluno.valor_mensalidade ? formatBRL(Number(aluno.valor_mensalidade)) : "Sem mensalidade"}
+              {aluno.telefone ?? "Sem telefone"} ·{" "}
+              {aluno.valor_mensalidade
+                ? formatBRL(Number(aluno.valor_mensalidade))
+                : "Sem mensalidade"}
               {aluno.dia_vencimento ? ` · vence dia ${aluno.dia_vencimento}` : ""}
             </p>
           </div>
         </div>
         <div className="flex gap-2">
-          <Link to="/admin/treinos" className="text-xs text-primary underline">Editar treino</Link>
+          <Link to="/admin/treinos" className="text-xs text-primary underline">
+            Editar treino
+          </Link>
           <Button onClick={exportPDF}>
             <Download className="h-4 w-4" /> Exportar prontuário (PDF)
           </Button>
@@ -83,24 +109,54 @@ function AlunoDetail() {
 
       <Tabs defaultValue="resumo">
         <TabsList className="flex w-full flex-wrap">
-          <TabsTrigger value="resumo"><Activity className="mr-1 h-3.5 w-3.5" />Resumo</TabsTrigger>
-          <TabsTrigger value="dados"><Save className="mr-1 h-3.5 w-3.5" />Dados</TabsTrigger>
-          <TabsTrigger value="notas"><NotebookPen className="mr-1 h-3.5 w-3.5" />Caderno</TabsTrigger>
-          <TabsTrigger value="historico"><Calendar className="mr-1 h-3.5 w-3.5" />Histórico</TabsTrigger>
-          <TabsTrigger value="pagamentos"><Wallet className="mr-1 h-3.5 w-3.5" />Pagamentos</TabsTrigger>
-          <TabsTrigger value="pdfs"><FileText className="mr-1 h-3.5 w-3.5" />PDFs</TabsTrigger>
+          <TabsTrigger value="resumo">
+            <Activity className="mr-1 h-3.5 w-3.5" />
+            Resumo
+          </TabsTrigger>
+          <TabsTrigger value="dados">
+            <Save className="mr-1 h-3.5 w-3.5" />
+            Dados
+          </TabsTrigger>
+          <TabsTrigger value="notas">
+            <NotebookPen className="mr-1 h-3.5 w-3.5" />
+            Caderno
+          </TabsTrigger>
+          <TabsTrigger value="historico">
+            <Calendar className="mr-1 h-3.5 w-3.5" />
+            Histórico
+          </TabsTrigger>
+          <TabsTrigger value="pagamentos">
+            <Wallet className="mr-1 h-3.5 w-3.5" />
+            Pagamentos
+          </TabsTrigger>
+          <TabsTrigger value="pdfs">
+            <FileText className="mr-1 h-3.5 w-3.5" />
+            PDFs
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="resumo" className="mt-4 space-y-4">
-          <ResumoTab alunoId={id} notas={notas.length} treinos={historico.length} pagamentos={pagamentos} />
+          <ResumoTab
+            alunoId={id}
+            notas={notas.length}
+            treinos={historico.length}
+            pagamentos={pagamentos}
+          />
         </TabsContent>
 
         <TabsContent value="dados" className="mt-4">
-          <DadosTab aluno={aluno} onSaved={() => qc.invalidateQueries({ queryKey: ["aluno", id] })} />
+          <DadosTab
+            aluno={aluno}
+            onSaved={() => qc.invalidateQueries({ queryKey: ["aluno", id] })}
+          />
         </TabsContent>
 
         <TabsContent value="notas" className="mt-4">
-          <NotasTab alunoId={id} notas={notas} onChange={() => qc.invalidateQueries({ queryKey: ["notas", id] })} />
+          <NotasTab
+            alunoId={id}
+            notas={notas}
+            onChange={() => qc.invalidateQueries({ queryKey: ["notas", id] })}
+          />
         </TabsContent>
 
         <TabsContent value="historico" className="mt-4">
@@ -127,12 +183,21 @@ function AlunoDetail() {
   );
 }
 
-function ResumoTab({ alunoId, notas, treinos, pagamentos }: {
-  alunoId: string; notas: number; treinos: number;
+function ResumoTab({
+  alunoId,
+  notas,
+  treinos,
+  pagamentos,
+}: {
+  alunoId: string;
+  notas: number;
+  treinos: number;
   pagamentos: Awaited<ReturnType<typeof listPagamentos>>;
 }) {
   const pendentes = pagamentos.filter((p) => p.status === "pendente");
-  const pago = pagamentos.filter((p) => p.status === "pago").reduce((s, p) => s + Number(p.valor), 0);
+  const pago = pagamentos
+    .filter((p) => p.status === "pago")
+    .reduce((s, p) => s + Number(p.valor), 0);
   const aReceber = pendentes.reduce((s, p) => s + Number(p.valor), 0);
 
   const stats = [
@@ -144,7 +209,12 @@ function ResumoTab({ alunoId, notas, treinos, pagamentos }: {
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((s, i) => (
-        <motion.div key={s.label} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
+        <motion.div
+          key={s.label}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: i * 0.04 }}
+        >
           <Card>
             <CardContent className="p-4">
               <p className="text-xs text-muted-foreground">{s.label}</p>
@@ -157,7 +227,13 @@ function ResumoTab({ alunoId, notas, treinos, pagamentos }: {
   );
 }
 
-function DadosTab({ aluno, onSaved }: { aluno: NonNullable<Awaited<ReturnType<typeof findStudent>>>; onSaved: () => void }) {
+function DadosTab({
+  aluno,
+  onSaved,
+}: {
+  aluno: NonNullable<Awaited<ReturnType<typeof findStudent>>>;
+  onSaved: () => void;
+}) {
   const [nome, setNome] = useState(aluno.nome);
   const [telefone, setTelefone] = useState(aluno.telefone ?? "");
   const [valor, setValor] = useState(String(aluno.valor_mensalidade ?? ""));
@@ -198,7 +274,11 @@ function DadosTab({ aluno, onSaved }: { aluno: NonNullable<Awaited<ReturnType<ty
           </div>
           <div className="space-y-1.5">
             <Label>Telefone</Label>
-            <Input value={telefone} onChange={(e) => setTelefone(e.target.value)} placeholder="(DDD) 9XXXX-XXXX" />
+            <Input
+              value={telefone}
+              onChange={(e) => setTelefone(e.target.value)}
+              placeholder="(DDD) 9XXXX-XXXX"
+            />
           </div>
           <div className="space-y-1.5">
             <Label>Mensalidade (R$)</Label>
@@ -206,12 +286,20 @@ function DadosTab({ aluno, onSaved }: { aluno: NonNullable<Awaited<ReturnType<ty
           </div>
           <div className="space-y-1.5">
             <Label>Vence dia</Label>
-            <Input type="number" min={1} max={28} value={dia} onChange={(e) => setDia(e.target.value)} />
+            <Input
+              type="number"
+              min={1}
+              max={28}
+              value={dia}
+              onChange={(e) => setDia(e.target.value)}
+            />
           </div>
           <div className="space-y-1.5">
             <Label>Status</Label>
             <Select value={status} onValueChange={setStatus}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 <SelectItem value="ativo">Ativo</SelectItem>
                 <SelectItem value="pausado">Pausado</SelectItem>
@@ -222,27 +310,53 @@ function DadosTab({ aluno, onSaved }: { aluno: NonNullable<Awaited<ReturnType<ty
         </div>
         <div className="space-y-1.5">
           <Label>Objetivo</Label>
-          <Textarea value={objetivo} onChange={(e) => setObjetivo(e.target.value)} placeholder="O que o aluno busca?" />
+          <Textarea
+            value={objetivo}
+            onChange={(e) => setObjetivo(e.target.value)}
+            placeholder="O que o aluno busca?"
+          />
         </div>
         <div className="space-y-1.5">
           <Label>Observações gerais</Label>
-          <Textarea value={obs} onChange={(e) => setObs(e.target.value)} placeholder="Histórico médico, restrições, preferências..." />
+          <Textarea
+            value={obs}
+            onChange={(e) => setObs(e.target.value)}
+            placeholder="Histórico médico, restrições, preferências..."
+          />
         </div>
-        <Button onClick={save} disabled={saving}><Save className="h-4 w-4" />Salvar</Button>
+        <Button onClick={save} disabled={saving}>
+          <Save className="h-4 w-4" />
+          Salvar
+        </Button>
       </CardContent>
     </Card>
   );
 }
 
-function NotasTab({ alunoId, notas, onChange }: { alunoId: string; notas: Awaited<ReturnType<typeof listNotas>>; onChange: () => void }) {
+function NotasTab({
+  alunoId,
+  notas,
+  onChange,
+}: {
+  alunoId: string;
+  notas: Awaited<ReturnType<typeof listNotas>>;
+  onChange: () => void;
+}) {
   const [titulo, setTitulo] = useState("");
   const [conteudo, setConteudo] = useState("");
   const [tipo, setTipo] = useState("evolucao");
 
   async function add() {
     if (!titulo.trim() || !conteudo.trim()) return;
-    await createNota({ aluno_id: alunoId, data: new Date().toISOString().slice(0, 10), titulo, conteudo, tipo });
-    setTitulo(""); setConteudo("");
+    await createNota({
+      aluno_id: alunoId,
+      data: new Date().toISOString().slice(0, 10),
+      titulo,
+      conteudo,
+      tipo,
+    });
+    setTitulo("");
+    setConteudo("");
     toast.success("Anotação adicionada");
     onChange();
   }
@@ -260,12 +374,16 @@ function NotasTab({ alunoId, notas, onChange }: { alunoId: string; notas: Awaite
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
       <Card>
-        <CardHeader><CardTitle className="font-display text-base">Nova anotação</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle className="font-display text-base">Nova anotação</CardTitle>
+        </CardHeader>
         <CardContent className="space-y-3">
           <div className="space-y-1.5">
             <Label>Tipo</Label>
             <Select value={tipo} onValueChange={setTipo}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
               <SelectContent>
                 <SelectItem value="evolucao">Evolução</SelectItem>
                 <SelectItem value="tecnica">Técnica usada</SelectItem>
@@ -275,11 +393,20 @@ function NotasTab({ alunoId, notas, onChange }: { alunoId: string; notas: Awaite
           </div>
           <div className="space-y-1.5">
             <Label>Título</Label>
-            <Input value={titulo} onChange={(e) => setTitulo(e.target.value)} placeholder="Ex: Avaliação trimestral" />
+            <Input
+              value={titulo}
+              onChange={(e) => setTitulo(e.target.value)}
+              placeholder="Ex: Avaliação trimestral"
+            />
           </div>
           <div className="space-y-1.5">
             <Label>Conteúdo</Label>
-            <Textarea rows={6} value={conteudo} onChange={(e) => setConteudo(e.target.value)} placeholder="Detalhe o que aconteceu, o que foi trabalhado..." />
+            <Textarea
+              rows={6}
+              value={conteudo}
+              onChange={(e) => setConteudo(e.target.value)}
+              placeholder="Detalhe o que aconteceu, o que foi trabalhado..."
+            />
           </div>
           <Button onClick={add} disabled={!titulo.trim() || !conteudo.trim()}>
             <Plus className="h-4 w-4" /> Adicionar
@@ -289,7 +416,11 @@ function NotasTab({ alunoId, notas, onChange }: { alunoId: string; notas: Awaite
 
       <div className="space-y-3">
         {notas.length === 0 ? (
-          <Card><CardContent className="p-8 text-center text-sm text-muted-foreground">Sem anotações ainda.</CardContent></Card>
+          <Card>
+            <CardContent className="p-8 text-center text-sm text-muted-foreground">
+              Sem anotações ainda.
+            </CardContent>
+          </Card>
         ) : (
           notas.map((n) => (
             <Card key={n.id}>
@@ -303,7 +434,9 @@ function NotasTab({ alunoId, notas, onChange }: { alunoId: string; notas: Awaite
                       <span className="text-xs text-muted-foreground">{formatDateBR(n.data)}</span>
                     </div>
                     <p className="mt-1 font-display font-semibold">{n.titulo}</p>
-                    <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">{n.conteudo}</p>
+                    <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">
+                      {n.conteudo}
+                    </p>
                   </div>
                   <Button variant="ghost" size="icon" onClick={() => rm(n.id)}>
                     <Trash2 className="h-4 w-4 text-destructive" />
@@ -320,14 +453,22 @@ function NotasTab({ alunoId, notas, onChange }: { alunoId: string; notas: Awaite
 
 function HistoricoTab({ historico }: { historico: Awaited<ReturnType<typeof listHistoricoAll>> }) {
   if (historico.length === 0)
-    return <Card><CardContent className="p-8 text-center text-sm text-muted-foreground">Sem treinos registrados.</CardContent></Card>;
+    return (
+      <Card>
+        <CardContent className="p-8 text-center text-sm text-muted-foreground">
+          Sem treinos registrados.
+        </CardContent>
+      </Card>
+    );
   return (
     <div className="space-y-2">
       {historico.map((h) => (
         <Card key={h.id}>
           <CardContent className="flex items-center justify-between p-4">
             <div>
-              <p className="font-display font-semibold">{formatDateBR(h.data)} · {h.dia_semana}</p>
+              <p className="font-display font-semibold">
+                {formatDateBR(h.data)} · {h.dia_semana}
+              </p>
               <p className="text-xs text-muted-foreground">{h.foco ?? "-"}</p>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -354,17 +495,17 @@ function PagamentosTab({
     toast.success(n ? `${n} cobrança(s) criada(s) para o mês.` : "Mês já gerado.");
     onChange();
   }
-  async function pago(p: typeof pagamentos[number]) {
+  async function pago(p: (typeof pagamentos)[number]) {
     await marcarPago(p.id, p.aluno_id, Number(p.valor), p.mes_referencia);
     toast.success("Marcado como pago");
     onChange();
   }
-  async function reabrir(p: typeof pagamentos[number]) {
+  async function reabrir(p: (typeof pagamentos)[number]) {
     await marcarPendente(p.id);
     toast.success("Reaberto");
     onChange();
   }
-  async function cobrar(p: typeof pagamentos[number]) {
+  async function cobrar(p: (typeof pagamentos)[number]) {
     if (!aluno.telefone) {
       toast.error("Aluno sem telefone cadastrado.");
       return;
@@ -386,10 +527,16 @@ function PagamentosTab({
         </Button>
       </div>
       {pagamentos.length === 0 ? (
-        <Card><CardContent className="p-8 text-center text-sm text-muted-foreground">Sem cobranças. Clique acima para gerar.</CardContent></Card>
+        <Card>
+          <CardContent className="p-8 text-center text-sm text-muted-foreground">
+            Sem cobranças. Clique acima para gerar.
+          </CardContent>
+        </Card>
       ) : (
         pagamentos.map((p) => {
-          const atrasado = p.status === "pendente" && new Date(p.vencimento) < new Date(new Date().toISOString().slice(0, 10));
+          const atrasado =
+            p.status === "pendente" &&
+            new Date(p.vencimento) < new Date(new Date().toISOString().slice(0, 10));
           return (
             <Card key={p.id} className={atrasado ? "border-destructive/40" : ""}>
               <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
@@ -400,13 +547,15 @@ function PagamentosTab({
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase ${
-                    p.status === "pago"
-                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
-                      : atrasado
-                        ? "bg-destructive/15 text-destructive"
-                        : "bg-amber-500/15 text-amber-700 dark:text-amber-400"
-                  }`}>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase ${
+                      p.status === "pago"
+                        ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                        : atrasado
+                          ? "bg-destructive/15 text-destructive"
+                          : "bg-amber-500/15 text-amber-700 dark:text-amber-400"
+                    }`}
+                  >
                     {p.status === "pago" ? "Pago" : atrasado ? "Atrasado" : "Pendente"}
                   </span>
                   {p.status === "pendente" ? (
@@ -546,12 +695,11 @@ function PdfsTab({
                   <div className="min-w-0">
                     <p className="truncate font-medium">{p.nome}</p>
                     {p.descricao && (
-                      <p className="truncate text-xs text-muted-foreground">
-                        {p.descricao}
-                      </p>
+                      <p className="truncate text-xs text-muted-foreground">{p.descricao}</p>
                     )}
                     <p className="text-[10px] text-muted-foreground">
-                      {(p.tamanho_bytes / 1024).toFixed(0)} KB · {formatDateBR(p.created_at.slice(0, 10))}
+                      {(p.tamanho_bytes / 1024).toFixed(0)} KB ·{" "}
+                      {formatDateBR(p.created_at.slice(0, 10))}
                     </p>
                   </div>
                 </div>

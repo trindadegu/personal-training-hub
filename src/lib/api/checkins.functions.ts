@@ -3,7 +3,10 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { requireAdminSession } from "@/lib/admin-auth.server";
-import { requireStudentSessionFor, requireAdminOrStudentSessionFor } from "@/lib/student-auth.server";
+import {
+  requireStudentSessionFor,
+  requireAdminOrStudentSessionFor,
+} from "@/lib/student-auth.server";
 import { haversineMeters } from "@/lib/api/academias.functions";
 
 const CheckinSchema = z.object({
@@ -50,12 +53,7 @@ export const createCheckinFn = createServerFn({ method: "POST" })
 
     // Anti-fraude leve: o aluno precisa estar fisicamente próximo da academia
     // que ele selecionou (qualquer academia retornada pelo mapa serve).
-    const distAteGym = haversineMeters(
-      data.lat_aluno,
-      data.lng_aluno,
-      data.lat_gym,
-      data.lng_gym,
-    );
+    const distAteGym = haversineMeters(data.lat_aluno, data.lng_aluno, data.lat_gym, data.lng_gym);
     if (distAteGym > 500) {
       throw new Error(
         "Você precisa estar a no máximo 500 m da academia escolhida para fazer check-in.",
@@ -126,7 +124,9 @@ export const checkinTodayFn = createServerFn({ method: "POST" })
     start.setHours(0, 0, 0, 0);
     const { data: row, error } = await supabaseAdmin
       .from("checkins")
-      .select("id, aluno_id, aluno_nome, gym_name, gym_address, distance_m, created_at, inicio_at, fim_at, duracao_segundos")
+      .select(
+        "id, aluno_id, aluno_nome, gym_name, gym_address, distance_m, created_at, inicio_at, fim_at, duracao_segundos",
+      )
       .eq("aluno_id", data.alunoId)
       .gte("created_at", start.toISOString())
       .order("created_at", { ascending: false })

@@ -6,7 +6,15 @@ import { ThemeToggle } from "@/components/app/theme-toggle";
 import { clearStudentSession } from "@/lib/session";
 import type { StudentSession } from "@/lib/types";
 import { getStudentMe, logoutStudent } from "@/lib/api/auth";
-import { AlertTriangle, CalendarDays, Dumbbell, LogOut, NotebookPen, User, Wallet } from "lucide-react";
+import {
+  AlertTriangle,
+  CalendarDays,
+  Dumbbell,
+  LogOut,
+  NotebookPen,
+  User,
+  Wallet,
+} from "lucide-react";
 import { PaymentTestModeBanner } from "@/components/app/payment-test-banner";
 import { myHasOverdueFn } from "@/lib/api/checkout.functions";
 

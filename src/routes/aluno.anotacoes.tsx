@@ -52,9 +52,7 @@ function AnotacoesPage() {
                   <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-primary">
                     {TIPO_LABEL[n.tipo] ?? n.tipo}
                   </span>
-                  <span className="text-xs text-muted-foreground">
-                    {formatDateBR(n.data)}
-                  </span>
+                  <span className="text-xs text-muted-foreground">{formatDateBR(n.data)}</span>
                 </div>
                 <p className="mt-2 font-display font-semibold">{n.titulo}</p>
                 <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">

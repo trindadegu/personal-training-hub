@@ -5,11 +5,7 @@ import {
   updateAdminConfigFn,
   getAdminWhatsappPublicFn,
 } from "./auth.functions";
-import {
-  lookupStudentLoginFn,
-  getStudentMeFn,
-  logoutStudentFn,
-} from "./students.functions";
+import { lookupStudentLoginFn, getStudentMeFn, logoutStudentFn } from "./students.functions";
 
 export async function loginAdmin(username: string, password: string): Promise<boolean> {
   const res = await loginAdminFn({ data: { username, password } });
@@ -21,7 +17,10 @@ export async function logoutAdmin(): Promise<void> {
 }
 
 /** Returns the editable admin fields (no password). Admin-only. */
-export async function getAdminConfig(): Promise<{ username: string; whatsapp: string | null } | null> {
+export async function getAdminConfig(): Promise<{
+  username: string;
+  whatsapp: string | null;
+} | null> {
   return (await getAdminConfigFn()) as { username: string; whatsapp: string | null } | null;
 }
 

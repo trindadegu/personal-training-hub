@@ -10,10 +10,12 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 export const loginAdminFn = createServerFn({ method: "POST" })
   .inputValidator((input) =>
-    z.object({
-      username: z.string().min(1).max(120),
-      password: z.string().min(1).max(200),
-    }).parse(input),
+    z
+      .object({
+        username: z.string().min(1).max(120),
+        password: z.string().min(1).max(200),
+      })
+      .parse(input),
   )
   .handler(async ({ data }) => {
     const { data: ok, error } = await supabaseAdmin.rpc("verify_admin_login", {
@@ -51,11 +53,13 @@ export const getAdminConfigFn = createServerFn({ method: "GET" }).handler(async 
 
 export const updateAdminConfigFn = createServerFn({ method: "POST" })
   .inputValidator((input) =>
-    z.object({
-      username: z.string().min(1).max(120),
-      password: z.string().max(200).optional(),
-      whatsapp: z.string().max(40),
-    }).parse(input),
+    z
+      .object({
+        username: z.string().min(1).max(120),
+        password: z.string().max(200).optional(),
+        whatsapp: z.string().max(40),
+      })
+      .parse(input),
   )
   .handler(async ({ data }) => {
     await requireAdminSession();

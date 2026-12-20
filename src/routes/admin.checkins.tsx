@@ -20,9 +20,7 @@ function CheckinsPage() {
 
   const filtered = checkins.filter((c) => {
     const q = filter.toLowerCase();
-    return (
-      c.aluno_nome.toLowerCase().includes(q) || c.gym_name.toLowerCase().includes(q)
-    );
+    return c.aluno_nome.toLowerCase().includes(q) || c.gym_name.toLowerCase().includes(q);
   });
 
   return (
@@ -88,9 +86,7 @@ function CheckinsPage() {
                         Duração: {Math.floor(c.duracao_segundos / 60)} min
                       </p>
                     ) : c.inicio_at && !c.fim_at ? (
-                      <p className="mt-0.5 text-[11px] font-medium text-amber-600">
-                        Em andamento
-                      </p>
+                      <p className="mt-0.5 text-[11px] font-medium text-amber-600">Em andamento</p>
                     ) : null}
                     {c.lat_aluno != null && c.lng_aluno != null && (
                       <a

@@ -9,42 +9,32 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AlunoRouteImport } from './routes/aluno'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AlunoIndexRouteImport } from './routes/aluno.index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AlunoRouteImport } from './routes/aluno'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AlunoPerfilRouteImport } from './routes/aluno.perfil'
-import { Route as AlunoPagamentosRouteImport } from './routes/aluno.pagamentos'
-import { Route as AlunoHistoricoRouteImport } from './routes/aluno.historico'
-import { Route as AlunoAnotacoesRouteImport } from './routes/aluno.anotacoes'
-import { Route as AdminTreinosRouteImport } from './routes/admin.treinos'
-import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
-import { Route as AdminPessoalRouteImport } from './routes/admin.pessoal'
-import { Route as AdminPadraoRouteImport } from './routes/admin.padrao'
-import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
-import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
-import { Route as AdminCheckinsRouteImport } from './routes/admin.checkins'
-import { Route as AdminAlunosRouteImport } from './routes/admin.alunos'
 import { Route as AdminAcademiasRouteImport } from './routes/admin.academias'
+import { Route as AdminAlunosRouteImport } from './routes/admin.alunos'
+import { Route as AdminCheckinsRouteImport } from './routes/admin.checkins'
+import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
+import { Route as AdminFinanceiroRouteImport } from './routes/admin.financeiro'
+import { Route as AdminPadraoRouteImport } from './routes/admin.padrao'
+import { Route as AdminPessoalRouteImport } from './routes/admin.pessoal'
+import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
+import { Route as AdminTreinosRouteImport } from './routes/admin.treinos'
+import { Route as AlunoIndexRouteImport } from './routes/aluno.index'
+import { Route as AlunoAnotacoesRouteImport } from './routes/aluno.anotacoes'
+import { Route as AlunoHistoricoRouteImport } from './routes/aluno.historico'
+import { Route as AlunoPagamentosRouteImport } from './routes/aluno.pagamentos'
+import { Route as AlunoPerfilRouteImport } from './routes/aluno.perfil'
 import { Route as AdminAlunoIdRouteImport } from './routes/admin.aluno.$id'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AlunoRoute = AlunoRouteImport.update({
-  id: '/aluno',
-  path: '/aluno',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -52,74 +42,29 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AlunoRoute = AlunoRouteImport.update({
+  id: '/aluno',
+  path: '/aluno',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlunoIndexRoute = AlunoIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AlunoRoute,
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
-const AlunoPerfilRoute = AlunoPerfilRouteImport.update({
-  id: '/perfil',
-  path: '/perfil',
-  getParentRoute: () => AlunoRoute,
-} as any)
-const AlunoPagamentosRoute = AlunoPagamentosRouteImport.update({
-  id: '/pagamentos',
-  path: '/pagamentos',
-  getParentRoute: () => AlunoRoute,
-} as any)
-const AlunoHistoricoRoute = AlunoHistoricoRouteImport.update({
-  id: '/historico',
-  path: '/historico',
-  getParentRoute: () => AlunoRoute,
-} as any)
-const AlunoAnotacoesRoute = AlunoAnotacoesRouteImport.update({
-  id: '/anotacoes',
-  path: '/anotacoes',
-  getParentRoute: () => AlunoRoute,
-} as any)
-const AdminTreinosRoute = AdminTreinosRouteImport.update({
-  id: '/treinos',
-  path: '/treinos',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminPlanosRoute = AdminPlanosRouteImport.update({
-  id: '/planos',
-  path: '/planos',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminPessoalRoute = AdminPessoalRouteImport.update({
-  id: '/pessoal',
-  path: '/pessoal',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminPadraoRoute = AdminPadraoRouteImport.update({
-  id: '/padrao',
-  path: '/padrao',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminFinanceiroRoute = AdminFinanceiroRouteImport.update({
-  id: '/financeiro',
-  path: '/financeiro',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
-  id: '/configuracoes',
-  path: '/configuracoes',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCheckinsRoute = AdminCheckinsRouteImport.update({
-  id: '/checkins',
-  path: '/checkins',
+const AdminAcademiasRoute = AdminAcademiasRouteImport.update({
+  id: '/academias',
+  path: '/academias',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminAlunosRoute = AdminAlunosRouteImport.update({
@@ -127,10 +72,65 @@ const AdminAlunosRoute = AdminAlunosRouteImport.update({
   path: '/alunos',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminAcademiasRoute = AdminAcademiasRouteImport.update({
-  id: '/academias',
-  path: '/academias',
+const AdminCheckinsRoute = AdminCheckinsRouteImport.update({
+  id: '/checkins',
+  path: '/checkins',
   getParentRoute: () => AdminRoute,
+} as any)
+const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFinanceiroRoute = AdminFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPadraoRoute = AdminPadraoRouteImport.update({
+  id: '/padrao',
+  path: '/padrao',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPessoalRoute = AdminPessoalRouteImport.update({
+  id: '/pessoal',
+  path: '/pessoal',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPlanosRoute = AdminPlanosRouteImport.update({
+  id: '/planos',
+  path: '/planos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTreinosRoute = AdminTreinosRouteImport.update({
+  id: '/treinos',
+  path: '/treinos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AlunoIndexRoute = AlunoIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AlunoRoute,
+} as any)
+const AlunoAnotacoesRoute = AlunoAnotacoesRouteImport.update({
+  id: '/anotacoes',
+  path: '/anotacoes',
+  getParentRoute: () => AlunoRoute,
+} as any)
+const AlunoHistoricoRoute = AlunoHistoricoRouteImport.update({
+  id: '/historico',
+  path: '/historico',
+  getParentRoute: () => AlunoRoute,
+} as any)
+const AlunoPagamentosRoute = AlunoPagamentosRouteImport.update({
+  id: '/pagamentos',
+  path: '/pagamentos',
+  getParentRoute: () => AlunoRoute,
+} as any)
+const AlunoPerfilRoute = AlunoPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => AlunoRoute,
 } as any)
 const AdminAlunoIdRoute = AdminAlunoIdRouteImport.update({
   id: '/aluno/$id',
@@ -299,25 +299,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aluno': {
-      id: '/aluno'
-      path: '/aluno'
-      fullPath: '/aluno'
-      preLoaderRoute: typeof AlunoRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -327,19 +313,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/aluno': {
+      id: '/aluno'
+      path: '/aluno'
+      fullPath: '/aluno'
+      preLoaderRoute: typeof AlunoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/aluno/': {
-      id: '/aluno/'
-      path: '/'
-      fullPath: '/aluno/'
-      preLoaderRoute: typeof AlunoIndexRouteImport
-      parentRoute: typeof AlunoRoute
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/': {
       id: '/admin/'
@@ -348,81 +341,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/aluno/perfil': {
-      id: '/aluno/perfil'
-      path: '/perfil'
-      fullPath: '/aluno/perfil'
-      preLoaderRoute: typeof AlunoPerfilRouteImport
-      parentRoute: typeof AlunoRoute
-    }
-    '/aluno/pagamentos': {
-      id: '/aluno/pagamentos'
-      path: '/pagamentos'
-      fullPath: '/aluno/pagamentos'
-      preLoaderRoute: typeof AlunoPagamentosRouteImport
-      parentRoute: typeof AlunoRoute
-    }
-    '/aluno/historico': {
-      id: '/aluno/historico'
-      path: '/historico'
-      fullPath: '/aluno/historico'
-      preLoaderRoute: typeof AlunoHistoricoRouteImport
-      parentRoute: typeof AlunoRoute
-    }
-    '/aluno/anotacoes': {
-      id: '/aluno/anotacoes'
-      path: '/anotacoes'
-      fullPath: '/aluno/anotacoes'
-      preLoaderRoute: typeof AlunoAnotacoesRouteImport
-      parentRoute: typeof AlunoRoute
-    }
-    '/admin/treinos': {
-      id: '/admin/treinos'
-      path: '/treinos'
-      fullPath: '/admin/treinos'
-      preLoaderRoute: typeof AdminTreinosRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/planos': {
-      id: '/admin/planos'
-      path: '/planos'
-      fullPath: '/admin/planos'
-      preLoaderRoute: typeof AdminPlanosRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/pessoal': {
-      id: '/admin/pessoal'
-      path: '/pessoal'
-      fullPath: '/admin/pessoal'
-      preLoaderRoute: typeof AdminPessoalRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/padrao': {
-      id: '/admin/padrao'
-      path: '/padrao'
-      fullPath: '/admin/padrao'
-      preLoaderRoute: typeof AdminPadraoRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/financeiro': {
-      id: '/admin/financeiro'
-      path: '/financeiro'
-      fullPath: '/admin/financeiro'
-      preLoaderRoute: typeof AdminFinanceiroRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/configuracoes': {
-      id: '/admin/configuracoes'
-      path: '/configuracoes'
-      fullPath: '/admin/configuracoes'
-      preLoaderRoute: typeof AdminConfiguracoesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/checkins': {
-      id: '/admin/checkins'
-      path: '/checkins'
-      fullPath: '/admin/checkins'
-      preLoaderRoute: typeof AdminCheckinsRouteImport
+    '/admin/academias': {
+      id: '/admin/academias'
+      path: '/academias'
+      fullPath: '/admin/academias'
+      preLoaderRoute: typeof AdminAcademiasRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/alunos': {
@@ -432,12 +355,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAlunosRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/academias': {
-      id: '/admin/academias'
-      path: '/academias'
-      fullPath: '/admin/academias'
-      preLoaderRoute: typeof AdminAcademiasRouteImport
+    '/admin/checkins': {
+      id: '/admin/checkins'
+      path: '/checkins'
+      fullPath: '/admin/checkins'
+      preLoaderRoute: typeof AdminCheckinsRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/admin/configuracoes': {
+      id: '/admin/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/admin/configuracoes'
+      preLoaderRoute: typeof AdminConfiguracoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/financeiro': {
+      id: '/admin/financeiro'
+      path: '/financeiro'
+      fullPath: '/admin/financeiro'
+      preLoaderRoute: typeof AdminFinanceiroRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/padrao': {
+      id: '/admin/padrao'
+      path: '/padrao'
+      fullPath: '/admin/padrao'
+      preLoaderRoute: typeof AdminPadraoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pessoal': {
+      id: '/admin/pessoal'
+      path: '/pessoal'
+      fullPath: '/admin/pessoal'
+      preLoaderRoute: typeof AdminPessoalRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/planos': {
+      id: '/admin/planos'
+      path: '/planos'
+      fullPath: '/admin/planos'
+      preLoaderRoute: typeof AdminPlanosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/treinos': {
+      id: '/admin/treinos'
+      path: '/treinos'
+      fullPath: '/admin/treinos'
+      preLoaderRoute: typeof AdminTreinosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/aluno/': {
+      id: '/aluno/'
+      path: '/'
+      fullPath: '/aluno/'
+      preLoaderRoute: typeof AlunoIndexRouteImport
+      parentRoute: typeof AlunoRoute
+    }
+    '/aluno/anotacoes': {
+      id: '/aluno/anotacoes'
+      path: '/anotacoes'
+      fullPath: '/aluno/anotacoes'
+      preLoaderRoute: typeof AlunoAnotacoesRouteImport
+      parentRoute: typeof AlunoRoute
+    }
+    '/aluno/historico': {
+      id: '/aluno/historico'
+      path: '/historico'
+      fullPath: '/aluno/historico'
+      preLoaderRoute: typeof AlunoHistoricoRouteImport
+      parentRoute: typeof AlunoRoute
+    }
+    '/aluno/pagamentos': {
+      id: '/aluno/pagamentos'
+      path: '/pagamentos'
+      fullPath: '/aluno/pagamentos'
+      preLoaderRoute: typeof AlunoPagamentosRouteImport
+      parentRoute: typeof AlunoRoute
+    }
+    '/aluno/perfil': {
+      id: '/aluno/perfil'
+      path: '/perfil'
+      fullPath: '/aluno/perfil'
+      preLoaderRoute: typeof AlunoPerfilRouteImport
+      parentRoute: typeof AlunoRoute
     }
     '/admin/aluno/$id': {
       id: '/admin/aluno/$id'

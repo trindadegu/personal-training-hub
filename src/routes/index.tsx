@@ -1,6 +1,17 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Dumbbell, MapPin, LineChart, ArrowRight, Check, MessageCircle, Star, Users, Award, Clock } from "lucide-react";
+import {
+  Dumbbell,
+  MapPin,
+  LineChart,
+  ArrowRight,
+  Check,
+  MessageCircle,
+  Star,
+  Users,
+  Award,
+  Clock,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -36,8 +47,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Acessoria Atlântida — Treinos personalizados" },
       {
         property: "og:description",
-        content:
-          "Treinos personalizados, check-in com GPS e histórico mensal na palma da mão.",
+        content: "Treinos personalizados, check-in com GPS e histórico mensal na palma da mão.",
       },
       // ATUALIZE A URL AQUI para o seu domínio da Vercel
       { property: "og:url", content: "https://personal-training-hub-six.vercel.app/" },
@@ -45,7 +55,7 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       // ATUALIZE O CANONICAL AQUI
-      { rel: "canonical", href: "https://personal-training-hub-six.vercel.app/" }
+      { rel: "canonical", href: "https://personal-training-hub-six.vercel.app/" },
     ],
     scripts: [
       {
@@ -71,7 +81,9 @@ function Index() {
     queryFn: listPlanosPublic,
   });
   const [leadOpen, setLeadOpen] = useState(false);
-  const [planoSelecionado, setPlanoSelecionado] = useState<{ id: string; nome: string } | null>(null);
+  const [planoSelecionado, setPlanoSelecionado] = useState<{ id: string; nome: string } | null>(
+    null,
+  );
   const [leadNome, setLeadNome] = useState("");
   const [leadTel, setLeadTel] = useState("");
   const [leadEmail, setLeadEmail] = useState("");
@@ -168,8 +180,8 @@ function Index() {
             .
           </h1>
           <p className="mt-6 text-lg text-muted-foreground md:text-xl">
-            Plano semanal personalizado, check-in na academia em um toque e o
-            histórico do mês inteiro na palma da mão.
+            Plano semanal personalizado, check-in na academia em um toque e o histórico do mês
+            inteiro na palma da mão.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             {sessionTarget ? (
@@ -208,7 +220,9 @@ function Index() {
             </div>
             <div className="flex-1 text-center md:text-left">
               <h2 className="font-display text-3xl font-bold">Italo Ruan</h2>
-              <p className="mt-2 text-lg text-primary">Personal Trainer | Especialista em Treino Funcional</p>
+              <p className="mt-2 text-lg text-primary">
+                Personal Trainer | Especialista em Treino Funcional
+              </p>
               <div className="mt-4 flex flex-wrap justify-center gap-4 md:justify-start">
                 <div className="flex items-center gap-2">
                   <Award className="h-5 w-5 text-primary" />
@@ -224,7 +238,8 @@ function Index() {
                 </div>
               </div>
               <p className="mt-4 text-muted-foreground">
-                Graduado em Educação Física, especialista em treinamento personalizado e reabilitação esportiva. Meu método une ciência e prática para resultados reais.
+                Graduado em Educação Física, especialista em treinamento personalizado e
+                reabilitação esportiva. Meu método une ciência e prática para resultados reais.
               </p>
             </div>
           </div>
@@ -289,8 +304,16 @@ function Index() {
                   <span className="text-xs text-muted-foreground">Antes/Depois</span>
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-2">
-                  <img src={dep.imagemAntes} alt="Antes" className="rounded-lg object-cover w-full h-32" />
-                  <img src={dep.imagemDepois} alt="Depois" className="rounded-lg object-cover w-full h-32" />
+                  <img
+                    src={dep.imagemAntes}
+                    alt="Antes"
+                    className="rounded-lg object-cover w-full h-32"
+                  />
+                  <img
+                    src={dep.imagemDepois}
+                    alt="Depois"
+                    className="rounded-lg object-cover w-full h-32"
+                  />
                 </div>
                 <p className="mt-4 italic text-muted-foreground">"{dep.depoimento}"</p>
                 <div className="mt-4">
@@ -415,9 +438,7 @@ function Index() {
       <Dialog open={leadOpen} onOpenChange={setLeadOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="font-display">
-              Quero o {planoSelecionado?.nome}
-            </DialogTitle>
+            <DialogTitle className="font-display">Quero o {planoSelecionado?.nome}</DialogTitle>
             <DialogDescription>
               Preencha seus dados e abriremos o WhatsApp do professor com sua mensagem pronta.
             </DialogDescription>
@@ -425,22 +446,40 @@ function Index() {
           <div className="space-y-3">
             <div className="space-y-1.5">
               <Label htmlFor="lead-nome">Nome completo</Label>
-              <Input id="lead-nome" value={leadNome} onChange={(e) => setLeadNome(e.target.value)} placeholder="Seu nome" />
+              <Input
+                id="lead-nome"
+                value={leadNome}
+                onChange={(e) => setLeadNome(e.target.value)}
+                placeholder="Seu nome"
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="lead-tel">Telefone</Label>
-              <Input id="lead-tel" value={leadTel} onChange={(e) => setLeadTel(e.target.value)} placeholder="(85) 99999-9999" />
+              <Input
+                id="lead-tel"
+                value={leadTel}
+                onChange={(e) => setLeadTel(e.target.value)}
+                placeholder="(85) 99999-9999"
+              />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="lead-email">E-mail</Label>
-              <Input id="lead-email" type="email" value={leadEmail} onChange={(e) => setLeadEmail(e.target.value)} placeholder="voce@email.com" />
+              <Input
+                id="lead-email"
+                type="email"
+                value={leadEmail}
+                onChange={(e) => setLeadEmail(e.target.value)}
+                placeholder="voce@email.com"
+              />
             </div>
             <p className="rounded-lg bg-muted/60 p-3 text-xs text-muted-foreground">
               Após confirmação, o professor criará seu acesso e enviará a senha.
             </p>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setLeadOpen(false)}>Cancelar</Button>
+            <Button variant="outline" onClick={() => setLeadOpen(false)}>
+              Cancelar
+            </Button>
             <Button onClick={enviarLead} disabled={sending}>
               <MessageCircle className="h-4 w-4" /> Continuar no WhatsApp
             </Button>

@@ -41,7 +41,7 @@ export async function createStudent(
     valor_mensalidade?: number;
     dia_vencimento?: number;
     plano_id?: string | null;
-  } = {}
+  } = {},
 ): Promise<Aluno> {
   const row = await createStudentFn({
     data: {
@@ -61,7 +61,7 @@ export async function deleteStudent(id: string): Promise<void> {
 
 export async function getTraining(alunoId: string): Promise<TreinoSemana> {
   const treino = await getTrainingFn({ data: { alunoId } });
-  return ((treino as unknown) as TreinoSemana) ?? emptyTraining();
+  return (treino as unknown as TreinoSemana) ?? emptyTraining();
 }
 
 export async function saveTraining(alunoId: string, treino: TreinoSemana): Promise<void> {
@@ -70,7 +70,7 @@ export async function saveTraining(alunoId: string, treino: TreinoSemana): Promi
 
 export async function getProgress(alunoId: string): Promise<Progresso> {
   const p = await getProgressFn({ data: { alunoId } });
-  return ((p as unknown) as Progresso) ?? {};
+  return (p as unknown as Progresso) ?? {};
 }
 
 export async function saveProgress(alunoId: string, progresso: Progresso): Promise<void> {
@@ -79,7 +79,7 @@ export async function saveProgress(alunoId: string, progresso: Progresso): Promi
 
 export async function getDefaultTraining(): Promise<TreinoSemana | null> {
   const treino = await getDefaultTrainingFn();
-  return treino ? ((treino as unknown) as TreinoSemana) : null;
+  return treino ? (treino as unknown as TreinoSemana) : null;
 }
 
 export async function saveDefaultTraining(treino: TreinoSemana): Promise<void> {

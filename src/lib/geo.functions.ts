@@ -23,11 +23,13 @@ function haversine(lat1: number, lng1: number, lat2: number, lng2: number): numb
 
 export const fetchNearbyGymsFn = createServerFn({ method: "POST" })
   .inputValidator((input) =>
-    z.object({
-      lat: z.number(),
-      lng: z.number(),
-      radiusM: z.number().optional().default(1500),
-    }).parse(input)
+    z
+      .object({
+        lat: z.number(),
+        lng: z.number(),
+        radiusM: z.number().optional().default(1500),
+      })
+      .parse(input),
   )
   .handler(async ({ data }) => {
     const { lat, lng, radiusM } = data;

@@ -103,9 +103,7 @@ export const alunosEmRiscoFn = createServerFn({ method: "POST" })
         .limit(1)
         .maybeSingle();
       const ultimoDate = ultimo?.created_at ? new Date(ultimo.created_at) : null;
-      const dias = ultimoDate
-        ? Math.floor((Date.now() - ultimoDate.getTime()) / 86400000)
-        : 999;
+      const dias = ultimoDate ? Math.floor((Date.now() - ultimoDate.getTime()) / 86400000) : 999;
       if (dias >= limite) {
         result.push({
           id: a.id,

@@ -164,9 +164,7 @@ function PerfilPage() {
               <p className="text-sm text-muted-foreground">{plano.descricao}</p>
               <p className="mt-2 text-sm">
                 Valor mensal:{" "}
-                <span className="font-semibold">
-                  {formatBRL(Number(plano.preco_mensal))}
-                </span>
+                <span className="font-semibold">{formatBRL(Number(plano.preco_mensal))}</span>
               </p>
               {aluno.dia_vencimento && (
                 <p className="text-sm text-muted-foreground">
@@ -202,9 +200,7 @@ function PerfilPage() {
                   <div className="min-w-0">
                     <p className="truncate font-medium">{p.nome}</p>
                     {p.descricao && (
-                      <p className="truncate text-xs text-muted-foreground">
-                        {p.descricao}
-                      </p>
+                      <p className="truncate text-xs text-muted-foreground">{p.descricao}</p>
                     )}
                   </div>
                 </div>

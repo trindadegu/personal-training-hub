@@ -34,7 +34,15 @@ export default tseslint.config(
       ],
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       "@typescript-eslint/no-unused-vars": "off",
+      // Linhas legadas do Supabase ainda usam any em pontos de integração;
+      // ficam como warning para serem tipadas gradualmente, sem bloquear CI.
+      "@typescript-eslint/no-explicit-any": "warn",
     },
   },
   eslintPluginPrettier,
+  {
+    // useSession do TanStack Start é função de servidor, não hook do React.
+    files: ["src/lib/admin-auth.server.ts", "src/lib/student-auth.server.ts"],
+    rules: { "react-hooks/rules-of-hooks": "off" },
+  },
 );
