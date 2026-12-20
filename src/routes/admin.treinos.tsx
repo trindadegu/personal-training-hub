@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { TrainingEditor } from "@/components/app/training-editor";
+import { TrainingImport } from "@/components/app/training-import";
 import { getDefaultTraining, getTraining, listStudents, saveTraining } from "@/lib/api/students";
 import { emptyTraining, type TreinoSemana } from "@/lib/types";
 
@@ -137,6 +138,12 @@ function TreinosPage() {
         </CardHeader>
         {alunoId && (
           <CardContent className="space-y-4">
+            <TrainingImport
+              alunoId={alunoId}
+              alunoNome={alunoSelecionado?.nome}
+              current={treino}
+              onApply={setTreino}
+            />
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" onClick={applyPadrao}>
                 <Sparkles className="h-4 w-4" />

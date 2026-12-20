@@ -162,6 +162,8 @@ export type Database = {
       };
       checkins: {
         Row: {
+          academia_id: string | null;
+          accuracy_m: number | null;
           aluno_id: string;
           aluno_nome: string;
           created_at: string;
@@ -170,6 +172,7 @@ export type Database = {
           fim_at: string | null;
           gym_address: string | null;
           gym_name: string;
+          gym_source: string;
           id: string;
           inicio_at: string | null;
           lat_aluno: number | null;
@@ -178,6 +181,8 @@ export type Database = {
           lng_gym: number | null;
         };
         Insert: {
+          academia_id?: string | null;
+          accuracy_m?: number | null;
           aluno_id: string;
           aluno_nome: string;
           created_at?: string;
@@ -186,6 +191,7 @@ export type Database = {
           fim_at?: string | null;
           gym_address?: string | null;
           gym_name: string;
+          gym_source?: string;
           id?: string;
           inicio_at?: string | null;
           lat_aluno?: number | null;
@@ -194,6 +200,8 @@ export type Database = {
           lng_gym?: number | null;
         };
         Update: {
+          academia_id?: string | null;
+          accuracy_m?: number | null;
           aluno_id?: string;
           aluno_nome?: string;
           created_at?: string;
@@ -202,6 +210,7 @@ export type Database = {
           fim_at?: string | null;
           gym_address?: string | null;
           gym_name?: string;
+          gym_source?: string;
           id?: string;
           inicio_at?: string | null;
           lat_aluno?: number | null;
@@ -210,6 +219,13 @@ export type Database = {
           lng_gym?: number | null;
         };
         Relationships: [
+          {
+            foreignKeyName: "checkins_academia_id_fkey";
+            columns: ["academia_id"];
+            isOneToOne: false;
+            referencedRelation: "academias";
+            referencedColumns: ["id"];
+          },
           {
             foreignKeyName: "checkins_aluno_id_fkey";
             columns: ["aluno_id"];

@@ -2,6 +2,7 @@ import {
   listPdfsAdminFn,
   listMyPdfsFn,
   uploadPdfAdminFn,
+  uploadTrainingFileAdminFn,
   deletePdfAdminFn,
 } from "./pdfs.functions";
 import type { TreinoPdf } from "../types";
@@ -22,4 +23,14 @@ export async function uploadPdf(input: {
 }
 export async function deletePdf(id: string): Promise<void> {
   await deletePdfAdminFn({ data: { id } });
+}
+
+export async function uploadTrainingFile(input: {
+  alunoId: string;
+  nome: string;
+  descricao?: string | null;
+  base64: string;
+  kind?: "pdf" | "csv" | "xls" | "xlsx";
+}): Promise<void> {
+  await uploadTrainingFileAdminFn({ data: input });
 }

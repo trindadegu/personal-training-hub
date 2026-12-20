@@ -28,7 +28,7 @@ sem depender de mensagem manual.
 - Dashboard com indicadores de alunos, frequência e financeiro
 - Cadastro e detalhe de alunos, com plano, meta de frequência e observações
 - Planos de assinatura e academias com geolocalização e raio de check-in
-- Editor de treinos por aluno e treino padrão
+- Editor de treinos por aluno, treino padrão e importação com prévia de PDF/CSV/Excel (.xls/.xlsx), com arquivo original opcionalmente anexado ao aluno
 - Lista e controle de check-ins
 - Financeiro: receitas, despesas, despesas recorrentes e mensalidades
 - Configurações e contato do administrador
@@ -36,8 +36,11 @@ sem depender de mensagem manual.
 ### Área do aluno
 
 - Início com treino da semana e progresso
-- Check-in com validação de distância da academia e bloqueio por mensalidade
-  em atraso ou check-in duplicado no dia
+- Check-in por GPS: localiza o aluno, combina academias cadastradas e próximas
+  do mapa, seleciona a mais próxima dentro do raio e valida a distância no
+  servidor; se a localização estiver bloqueada, mostra instruções por aparelho
+  e botão para tentar novamente
+- Balão de atendimento com telefone/WhatsApp do personal em toda a área do aluno
 - Histórico de treinos concluídos
 - Anotações pessoais
 - Pagamentos com checkout Stripe em modo sandbox
@@ -131,10 +134,9 @@ Veja `.env.example` para a lista completa, sem valores reais. Resumo:
 
 ## Testes
 
-`npm test` roda testes unitários com mocks das regras puras em
-`src/lib/policy.ts`: isolamento entre alunos, permissão de check-in
-(distância, atraso e duplicidade), distância de Haversine e extração/
-idempotência do webhook de pagamento. Nenhum teste chama Supabase ou Stripe
+`npm test` roda 10 testes unitários sem serviços reais: isolamento entre
+alunos, permissão de check-in, Haversine, webhook de pagamento e importação
+de treinos CSV/PDF estruturado (cabeçalhos, validação, substituir/acrescentar). Nenhum teste chama Supabase ou Stripe
 de verdade. Testes de integração ponta a ponta com banco de desenvolvimento
 são uma pendência conhecida.
 
@@ -172,3 +174,19 @@ são uma pendência conhecida.
   validar isolamento e check-in.
 - Webhook precisa ser idempotente desde o primeiro dia.
 - README, seed fictício e prints fazem o projeto ser avaliável em minutos.
+
+
+## Atualização de check-in/importação (20/12/2026)
+
+Antes de publicar esta versão, aplique a migration
+`supabase/migrations/20261220120000_checkin_localizacao_e_arquivos_treino.sql`
+no Supabase do ambiente. Ela adiciona `academia_id`, `gym_source` e
+`accuracy_m` aos check-ins e garante o bucket privado `treino-pdfs` com até
+12 MB para PDF, CSV e Excel. Sem essa migration, o novo check-in e o upload
+de planilhas podem falhar no banco/storage.
+
+Formato recomendado para importação: colunas `dia; foco; exercício; séries;
+repetições; vídeo`. A tela do personal oferece modelo CSV, prévia, erros por
+linha e escolha entre substituir ou acrescentar ao treino atual. PDF com texto
+estruturado em colunas pode ser importado; PDF escaneado/foto sem OCR pode ser
+anexado ao aluno, mas não é convertido automaticamente.

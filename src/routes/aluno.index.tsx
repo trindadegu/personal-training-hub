@@ -38,10 +38,13 @@ import { statsAluno } from "@/lib/api/frequencia";
 import {
   fetchNearbyGyms,
   formatDistance,
+  LocationError,
   requestLocation,
   type GeoResult,
   type NearbyGym,
 } from "@/lib/geo";
+import { listAcademiasPublic } from "@/lib/api/academias";
+import { haversineMeters } from "@/lib/policy";
 
 export const Route = createFileRoute("/aluno/")({
   component: AlunoHomePage,
@@ -166,6 +169,7 @@ function AlunoHomePage() {
   const [geo, setGeo] = useState<GeoResult | null>(null);
   const [gyms, setGyms] = useState<NearbyGym[] | null>(null);
   const [confirming, setConfirming] = useState<NearbyGym | null>(null);
+  const [locationError, setLocationError] = useState<LocationError | Error | null>(null);
 
   function handleCheckinClick() {
     // CRÍTICO iOS: chamar getCurrentPosition SINCRONAMENTE no clique.
@@ -181,18 +185,42 @@ function AlunoHomePage() {
     setGyms(null);
     setGeo(null);
     setConfirming(null);
+    setLocationError(null);
 
     requestLocation()
       .then(async (g) => {
         setGeo(g);
-        const list = await fetchNearbyGyms(g.lat, g.lng, 1500);
-        setGyms(list);
+        const [mapGyms, registered] = await Promise.all([
+          fetchNearbyGyms(g.lat, g.lng, 1500).catch(() => [] as NearbyGym[]),
+          listAcademiasPublic().catch(() => []),
+        ]);
+        const registeredGyms: NearbyGym[] = registered.map((gym) => ({
+          id: gym.id,
+          name: gym.nome,
+          address: gym.endereco ?? "Academia cadastrada pela Atlântida",
+          lat: gym.lat,
+          lng: gym.lng,
+          distance: haversineMeters(g.lat, g.lng, gym.lat, gym.lng),
+          radiusM: gym.raio_metros,
+          source: "cadastrada",
+        }));
+        const merged = [...registeredGyms, ...mapGyms]
+          .filter(
+            (gym, index, all) =>
+              all.findIndex(
+                (other) =>
+                  other.name.toLowerCase() === gym.name.toLowerCase() &&
+                  haversineMeters(other.lat, other.lng, gym.lat, gym.lng) < 80,
+              ) === index,
+          )
+          .sort((a, b) => a.distance - b.distance);
+        setGyms(merged);
+        const nearestAllowed = merged.find((gym) => gym.distance <= (gym.radiusM ?? 500));
+        if (nearestAllowed) setConfirming(nearestAllowed);
       })
       .catch((err) => {
-        toast.error("Não foi possível obter a localização", {
-          description: err.message,
-        });
-        setCheckinOpen(false);
+        // Mantém a folha aberta com explicação e botão de tentar novamente.
+        setLocationError(err instanceof Error ? err : new Error("Erro ao obter localização."));
       })
       .finally(() => setCheckinLoading(false));
   }
@@ -210,6 +238,9 @@ function AlunoHomePage() {
         lng_aluno: geo.lng,
         lat_gym: gym.lat,
         lng_gym: gym.lng,
+        academia_id: gym.id ?? null,
+        gym_source: gym.source,
+        accuracy_m: geo.accuracy,
       });
       toast.success("Check-in registrado!", { description: gym.name });
       qc.setQueryData(["today-checkin", alunoId], c);
@@ -463,13 +494,46 @@ function AlunoHomePage() {
             {checkinLoading && (
               <div className="flex flex-col items-center gap-3 py-10 text-muted-foreground">
                 <Loader2 className="h-6 w-6 animate-spin" />
-                <p className="text-sm">Buscando academias próximas…</p>
+                <p className="text-sm">Localizando você e buscando a academia mais próxima…</p>
               </div>
             )}
 
-            {!checkinLoading && gyms && gyms.length === 0 && (
+            {!checkinLoading && locationError && (
+              <div
+                className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4"
+                role="alert"
+              >
+                <h4 className="font-display font-semibold">Precisamos da sua localização</h4>
+                <p className="mt-1 text-sm text-muted-foreground">{locationError.message}</p>
+                {locationError instanceof LocationError && (
+                  <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">
+                    {locationError.instructions.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                )}
+                <Button className="mt-4 w-full" onClick={handleCheckinClick}>
+                  Tentar novamente
+                </Button>
+                <p className="mt-2 text-center text-xs text-muted-foreground">
+                  Sua posição é usada para confirmar a presença na academia.
+                </p>
+              </div>
+            )}
+
+            {!checkinLoading && geo && !locationError && (
+              <p className="mb-3 rounded-xl bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
+                Posição encontrada (precisão aproximada de {Math.round(geo.accuracy)} m). Escolha a
+                academia onde você está; a mais próxima permitida já vem selecionada.
+              </p>
+            )}
+
+            {!checkinLoading && !locationError && gyms && gyms.length === 0 && (
               <div className="py-10 text-center text-sm text-muted-foreground">
-                Nenhuma academia encontrada num raio de 1,5 km.
+                <p>Nenhuma academia cadastrada ou encontrada num raio de 1,5 km.</p>
+                <Button variant="outline" className="mt-4" onClick={handleCheckinClick}>
+                  Atualizar localização
+                </Button>
               </div>
             )}
 
@@ -478,12 +542,13 @@ function AlunoHomePage() {
                 {gyms.slice(0, 12).map((g, i) => (
                   <li key={`${g.lat}-${g.lng}-${i}`}>
                     <button
+                      disabled={g.distance > (g.radiusM ?? 500)}
                       onClick={() => setConfirming(g)}
                       className={`flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition-colors ${
                         confirming?.lat === g.lat && confirming?.lng === g.lng
                           ? "border-primary bg-primary/5"
                           : "border-border bg-card hover:border-primary/40"
-                      }`}
+                      } disabled:cursor-not-allowed disabled:opacity-50`}
                     >
                       <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary">
                         <MapPin className="h-4 w-4" />
@@ -492,6 +557,12 @@ function AlunoHomePage() {
                         <span className="block truncate font-medium">{g.name}</span>
                         <span className="block truncate text-xs text-muted-foreground">
                           {g.address}
+                        </span>
+                        <span className="mt-1 block text-[11px] font-medium text-primary">
+                          {g.source === "cadastrada" ? "Academia cadastrada" : "Encontrada no mapa"}
+                          {g.distance > (g.radiusM ?? 500)
+                            ? " · fora do raio de check-in"
+                            : " · dentro do raio"}
                         </span>
                       </span>
                       <span className="shrink-0 text-xs text-muted-foreground">

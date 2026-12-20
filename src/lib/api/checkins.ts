@@ -17,6 +17,9 @@ export interface NewCheckin {
   lng_aluno: number;
   lat_gym: number;
   lng_gym: number;
+  academia_id?: string | null;
+  gym_source?: "cadastrada" | "mapa";
+  accuracy_m?: number | null;
 }
 
 export async function createCheckin(c: NewCheckin): Promise<Checkin> {

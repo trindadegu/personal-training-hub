@@ -19,6 +19,9 @@ const CheckinSchema = z.object({
   lng_aluno: z.number().min(-180).max(180),
   lat_gym: z.number().min(-90).max(90),
   lng_gym: z.number().min(-180).max(180),
+  academia_id: z.string().uuid().nullable().optional(),
+  gym_source: z.enum(["cadastrada", "mapa"]).optional().default("mapa"),
+  accuracy_m: z.number().min(0).max(100_000).nullable().optional(),
 });
 
 /** Public: students register their own check-in. Aluno existence is validated server-side. */
@@ -53,10 +56,33 @@ export const createCheckinFn = createServerFn({ method: "POST" })
 
     // Anti-fraude leve: o aluno precisa estar fisicamente próximo da academia
     // que ele selecionou (qualquer academia retornada pelo mapa serve).
-    const distAteGym = haversineMeters(data.lat_aluno, data.lng_aluno, data.lat_gym, data.lng_gym);
-    if (distAteGym > 500) {
+    let gymLat = data.lat_gym;
+    let gymLng = data.lng_gym;
+    let maxDistance = 500;
+    if (data.academia_id) {
+      const { data: academia } = await supabaseAdmin
+        .from("academias")
+        .select("id, nome, endereco, lat, lng, raio_metros, ativo")
+        .eq("id", data.academia_id)
+        .maybeSingle();
+      if (!academia?.ativo) throw new Error("Academia cadastrada não encontrada ou inativa.");
+      gymLat = academia.lat;
+      gymLng = academia.lng;
+      maxDistance = academia.raio_metros ?? 500;
+      data = {
+        ...data,
+        gym_name: academia.nome,
+        gym_address: academia.endereco,
+        lat_gym: gymLat,
+        lng_gym: gymLng,
+        gym_source: "cadastrada",
+      };
+    }
+    const distAteGym = haversineMeters(data.lat_aluno, data.lng_aluno, gymLat, gymLng);
+    data = { ...data, distance_m: Math.round(distAteGym) };
+    if (distAteGym > maxDistance) {
       throw new Error(
-        "Você precisa estar a no máximo 500 m da academia escolhida para fazer check-in.",
+        `Você está a ${Math.round(distAteGym)} m da academia escolhida. O check-in só é liberado dentro de ${maxDistance} m.`,
       );
     }
 

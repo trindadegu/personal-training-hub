@@ -16,6 +16,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { PaymentTestModeBanner } from "@/components/app/payment-test-banner";
+import { WhatsappFab } from "@/components/app/whatsapp-fab";
 import { myHasOverdueFn } from "@/lib/api/checkout.functions";
 
 export const Route = createFileRoute("/aluno")({
@@ -113,6 +114,12 @@ function AlunoLayout() {
       <main className="container mx-auto px-4 py-6">
         <Outlet />
       </main>
+      <WhatsappFab
+        label="Atendimento do personal"
+        message={`Olá! Sou ${session.name} e preciso de atendimento pelo app.`}
+        showPhone
+        bottomClassName="bottom-24"
+      />
 
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 backdrop-blur">
         <div className="container mx-auto grid max-w-xl grid-cols-5 px-2 py-2">
